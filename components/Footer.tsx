@@ -31,9 +31,20 @@ const CONTACT_INFO_LINKS = [
         icon: <MdEmail />,
         name: "Email",
         text: "contact@mentorlagbe.com",
+        href: "mailto:contact@mentorlagbe.com",
       },
-      { icon: <FaPhoneAlt />, name: "Phone", text: "+8801317816767" },
-      { icon: <FaLocationDot />, name: "Address", text: "Dhaka, Bangladesh" },
+      {
+        icon: <FaPhoneAlt />,
+        name: "Phone",
+        text: "+8801317816767",
+        href: "tel:+8801317816767",
+      },
+      {
+        icon: <FaLocationDot />,
+        name: "Address",
+        text: "Dhaka, Bangladesh",
+        href: undefined,
+      },
     ],
   },
 ]
@@ -72,20 +83,23 @@ function SocialLink({
   )
 }
 
+const HEADING_CLASS =
+  "mb-4 text-sm font-semibold tracking-wider text-gray-300 uppercase"
+
 export default function Footer() {
   return (
     <footer className="relative w-full border-t border-white/10 bg-black/40 backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="pt-16 pb-8 md:pb-16 lg:pt-24 lg:pb-16">
-          <div className="mb-12 grid grid-cols-2 gap-8 md:grid-cols-4 lg:gap-12">
-            <div className="col-span-2 md:col-span-1">
+        <div className="py-12 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+            <div>
               <Link href="/" className="mb-4 inline-flex items-center gap-2">
                 <Image
                   src="/assests/mentorLagbe.png"
                   alt="MentorLagbe Logo"
                   width={260}
                   height={160}
-                  className="h-auto w-44 sm:w-52 md:w-full md:max-w-[260px]"
+                  className="h-auto w-44 sm:w-52 lg:w-full lg:max-w-65"
                 />
               </Link>
               <p className="max-w-[280px] text-sm leading-relaxed text-gray-400">
@@ -94,11 +108,10 @@ export default function Footer() {
               </p>
             </div>
 
+            {/* Platform links */}
             {FOOTER_LINKS.map((group) => (
               <div key={group.title}>
-                <h3 className="mb-4 text-sm font-semibold tracking-wider text-gray-300 uppercase">
-                  {group.title}
-                </h3>
+                <h3 className={HEADING_CLASS}>{group.title}</h3>
                 <ul className="space-y-3">
                   {group.items.map((item) => (
                     <li key={item.name}>
@@ -113,46 +126,63 @@ export default function Footer() {
                 </ul>
               </div>
             ))}
-            {CONTACT_INFO_LINKS.map((group) => (
-              <div key={group.title}>
-                <h3 className="mb-4 text-sm font-semibold tracking-wider text-gray-300 uppercase">
-                  {group.title}
-                </h3>
-                <ul className="space-y-3">
-                  {group.items.map((item) => (
-                    <li key={item.name}>
-                      <a
-                        aria-label={item.name}
-                        {...(item.text.startsWith("http")
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        className="flex items-start gap-3 text-sm text-gray-400 transition-colors hover:text-cyan-400"
-                      >
-                        <span
-                          className="mt-0.5 shrink-0 text-cyan-400"
-                          aria-hidden="true"
-                        >
-                          {item.icon}
-                        </span>
-                        <span className="break-words">{item.text}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
 
-          <h2 className="ml-4 mb-2">CONTACT WITH US </h2>
-          <div className="flex items-center gap-4">
-            {SOCIAL_LINKS.map((social) => (
-              <SocialLink key={social.name} {...social} />
-            ))}
+            <div className="flex flex-col gap-10 sm:col-span-2 sm:flex-row sm:gap-12 lg:col-span-2 lg:gap-16">
+              {CONTACT_INFO_LINKS.map((group) => (
+                <div key={group.title} className="min-w-0 sm:flex-1">
+                  <h3 className={HEADING_CLASS}>{group.title}</h3>
+                  <ul className="space-y-3">
+                    {group.items.map((item) => {
+                      const content = (
+                        <>
+                          <span
+                            className="mt-0.5 shrink-0 text-cyan-400"
+                            aria-hidden="true"
+                          >
+                            {item.icon}
+                          </span>
+                          <span className="break-words">{item.text}</span>
+                        </>
+                      )
+                      const className =
+                        "flex items-start gap-3 text-sm text-gray-400 transition-colors hover:text-cyan-400"
+
+                      return (
+                        <li key={item.name}>
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              aria-label={item.name}
+                              className={className}
+                            >
+                              {content}
+                            </a>
+                          ) : (
+                            <div aria-label={item.name} className={className}>
+                              {content}
+                            </div>
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              ))}
+
+              <div className="sm:flex-1">
+                <h3 className={HEADING_CLASS}>Contact With Us</h3>
+                <div className="flex flex-wrap items-center gap-3">
+                  {SOCIAL_LINKS.map((social) => (
+                    <SocialLink key={social.name} {...social} />
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 pb-4 md:pb-12">
-          <div className="flex flex-col items-center justify-between gap-4 text-xs text-gray-500 md:flex-row">
+        <div className="border-t border-white/10 pt-6 pb-6 sm:pb-8">
+          <div className="flex flex-col items-center justify-between gap-4 text-center text-xs text-gray-500 sm:flex-row sm:text-left">
             <p className="leading-relaxed">
               © {new Date().getFullYear()} MentorLagbe. All rights reserved.
             </p>

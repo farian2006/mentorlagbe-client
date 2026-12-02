@@ -86,12 +86,12 @@ const STATS = [
 ] as const
 
 const TRENDING_FIELDS = [
- "Programming",
- "Mathematics",
- "Physics",
- "IELTS",
- "Data Science",
- "Web Development",
+  "Programming",
+  "Mathematics",
+  "Physics",
+  "IELTS",
+  "Data Science",
+  "Web Development",
 ] as const
 
 function StatCard({
@@ -121,7 +121,10 @@ function StatCard({
 
 export default function Banner() {
   return (
-    <section className="relative flex min-h-[600px] w-full flex-col overflow-hidden bg-cover bg-center bg-no-repeat lg:min-h-[700px]">
+    <section
+      className="relative -mt-16 flex min-h-[600px] w-full flex-col overflow-hidden bg-cover bg-center bg-no-repeat pt-16 lg:min-h-[700px]"
+      style={{ backgroundImage: 'url("/assests/background.png")' }}
+    >
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">

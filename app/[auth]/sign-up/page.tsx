@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
-import { Button } from "@base-ui/react"
+import { Button } from "@/components/ui/button"
 import {
   Briefcase,
   Eye,
@@ -26,6 +26,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { FaChalkboardTeacher, FaGraduationCap } from "react-icons/fa"
+import { FcGoogle } from "react-icons/fc"
 
 export default function SignUpPage() {
   const router = useRouter()
@@ -41,6 +42,8 @@ export default function SignUpPage() {
     const email = formData.get("email") as string
     const password = formData.get("password") as string
     const confirmPassword = formData.get("confirmPassword") as string
+    const role = formData.get("role") as string
+    const plan = formData.get("plan") as string
 
     if (password !== confirmPassword) {
       toast.add({
@@ -50,16 +53,17 @@ export default function SignUpPage() {
       return
     }
 
-    
-
     const { error } = await authClient.signUp.email({
       name,
       email,
       password,
       role,
-      plan: "free",
+      plan,
       callbackURL: "/",
-    } as Parameters<typeof authClient.signUp.email>[0] & { role: string })
+    } as Parameters<typeof authClient.signUp.email>[0] & {
+      role: string
+      plan: string
+    })
 
     if (error) {
       toast.add({
@@ -73,6 +77,21 @@ export default function SignUpPage() {
       description: "You have been signed up successfully.",
     })
     router.push("/")
+  }
+
+  const handleGoogleSignIn = async () => {
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/",
+    })
+
+    if (error) {
+      toast.add({
+        title: "Sign up failed",
+        description: "Something went wrong. Please try again.",
+      })
+      return
+    }
   }
 
   return (
@@ -244,12 +263,33 @@ export default function SignUpPage() {
               </div>
             </div>
 
+            <input type="hidden" name="role" value={role} />
+            <input type="hidden" name="plan" value="free" />
+
             <Button
               type="submit"
               className="h-12 w-full border-0 bg-blue-600 text-base font-semibold text-white shadow-lg shadow-blue-500/30 transition-colors hover:bg-blue-500"
             >
               Create account
             </Button>
+            <p className="text-center text-xl text-cyan-400">
+                Or
+            </p>
+             <div>
+              <Button
+                variant="outline"
+                type="button"
+                className="w-full cursor-pointer"
+                onClick={handleGoogleSignIn}
+              >
+                <FcGoogle className="size-5" />
+                Continue with Google
+              </Button>
+            </div>
+            <p className="mx-auto mb-3 max-w-xs text-center text-xs leading-relaxed text-muted-foreground">
+              Signing in with Google creates a Student account. To register
+              as a Teacher , use email sign-up.
+            </p>
           </form>
         </CardContent>
 

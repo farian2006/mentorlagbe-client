@@ -5,6 +5,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 import { NavbarWrapper } from "@/components/NavbarWrapper";
 import { FooterWrapper } from "@/components/FooterWrapper";
+import { ToastProvider } from "@base-ui/react";
+import { Toaster } from "@/components/ui/toast";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'})
 
@@ -28,6 +30,7 @@ export default function RootLayout({
         <ThemeProvider>
           <NavbarWrapper />
           {children}
+          <Toaster />
           </ThemeProvider>
           <FooterWrapper />
       </body>

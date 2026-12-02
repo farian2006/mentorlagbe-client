@@ -70,14 +70,18 @@ export default function NavBar() {
               <div className="h-5 w-px bg-white/20" />
             </div>
             <Link
-              href="/sign-in"
-              className="hidden text-sm font-medium text-blue-400 transition-colors hover:text-blue-300 sm:block"
+              href="/auth/sign-in"
+              className="hidden cursor-pointer text-sm font-medium text-blue-400 transition-colors hover:text-blue-300 sm:block"
             >
               Sign In
             </Link>
-            <Button className="hidden bg-gradient-to-r from-blue-600 via-blue-600 to-blue-600 text-white shadow-lg shadow-blue-500/30 transition-all hover:shadow-blue-500/50 sm:inline-flex">
+            <Link
+            href="/auth/sign-up"
+            >
+            <Button className="hidden cursor-pointer bg-gradient-to-r from-blue-600 via-blue-600 to-blue-600 text-white shadow-lg shadow-blue-500/30 transition-all hover:shadow-blue-500/50 sm:inline-flex">
               Sign Up
             </Button>
+            </Link>
 
             <button
               type="button"

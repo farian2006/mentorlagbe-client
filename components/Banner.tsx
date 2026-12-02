@@ -1,13 +1,12 @@
-"use client";
+"use client"
 
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
 const STATS = [
   {
     icon: (
       <svg
-        className="w-6 h-6 text-cyan-400"
+        className="h-6 w-6 text-cyan-400"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -27,7 +26,7 @@ const STATS = [
   {
     icon: (
       <svg
-        className="w-6 h-6 text-cyan-400"
+        className="h-6 w-6 text-cyan-400"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -47,7 +46,7 @@ const STATS = [
   {
     icon: (
       <svg
-        className="w-6 h-6 text-cyan-400"
+        className="h-6 w-6 text-cyan-400"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -67,7 +66,7 @@ const STATS = [
   {
     icon: (
       <svg
-        className="w-6 h-6 text-cyan-400"
+        className="h-6 w-6 text-cyan-400"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -84,30 +83,31 @@ const STATS = [
     value: "99%",
     label: "Success Rate",
   },
-] as const;
+] as const
 
 const TRENDING_FIELDS = [
-  "Software Engineering",
-  "UI/UX Design",
-  "Product Management",
-  "Data Science",
-  "Entrepreneurship",
-] as const;
+ "Programming",
+ "Mathematics",
+ "Physics",
+ "IELTS",
+ "Data Science",
+ "Web Development",
+] as const
 
 function StatCard({
   value,
   label,
   icon,
 }: {
-  value: string;
-  label: string;
-  icon: React.ReactNode;
+  value: string
+  label: string
+  icon: React.ReactNode
 }) {
   return (
     <div
       className={cn(
         "flex w-full flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-4 text-center backdrop-blur-sm sm:px-6",
-        "hover:border-cyan-500/50 transition-colors"
+        "transition-colors hover:border-cyan-500/50"
       )}
     >
       <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/10">
@@ -116,43 +116,34 @@ function StatCard({
       <div className="text-xl font-bold text-cyan-400 sm:text-2xl">{value}</div>
       <span className="text-xs text-gray-400 sm:text-sm">{label}</span>
     </div>
-  );
+  )
 }
 
 export default function Banner() {
   return (
-    <section
-      className="relative flex min-h-[600px] w-full flex-col overflow-hidden bg-cover bg-center bg-no-repeat lg:min-h-[700px]"
-    >
-      {/* Background gradient overlay */}
+    <section className="relative flex min-h-[600px] w-full flex-col overflow-hidden bg-cover bg-center bg-no-repeat lg:min-h-[700px]">
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
 
-      {/* Hero content */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        {/* Top badge */}
         <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-[10px] font-medium text-cyan-400 sm:mb-8 sm:px-4 sm:text-xs">
           <span
-            className="flex h-2 w-2 rounded-full bg-yellow-400 animate-pulse"
+            className="flex h-2 w-2 animate-pulse rounded-full bg-yellow-400"
             aria-hidden="true"
           />
           CONNECTING EXPERTS & SEEKERS
         </div>
 
-        {/* Heading */}
-        <h1 className="mb-4 text-3xl font-extrabold leading-tight tracking-tight text-white sm:mb-6 sm:text-5xl lg:text-6xl">
+        <h1 className="mb-4 text-3xl leading-tight font-extrabold tracking-tight text-white sm:mb-6 sm:text-5xl lg:text-6xl">
           Find Your Perfect <span className="text-cyan-400">Mentor</span> Today
         </h1>
 
-        {/* Subheading */}
         <p className="mb-8 max-w-2xl text-base leading-relaxed text-gray-300 sm:mb-10 sm:text-lg lg:text-xl">
-          MentorLagbe connects you with industry experts and experienced mentors.
-          Gain the guidance, skills, and insights you need to accelerate your
-          career&mdash;faster.
+          Connect with verified tutors for personalized learning in Mathematics,
+          Physics, Programming, IELTS & more across Bangladesh.
         </p>
 
-        {/* Trending fields pills */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <span className="w-full text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-auto">
+          <span className="w-full text-xs font-semibold tracking-wider text-gray-500 uppercase sm:w-auto">
             Trending Fields
           </span>
           {TRENDING_FIELDS.map((field) => (
@@ -166,12 +157,11 @@ export default function Banner() {
         </div>
       </div>
 
-      {/* Stat cards */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-2 gap-3 px-4 pb-8 pt-4 sm:gap-4 sm:px-6 lg:grid-cols-4 lg:gap-8 lg:px-8">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-2 gap-3 px-4 pt-4 pb-8 sm:gap-4 sm:px-6 lg:grid-cols-4 lg:gap-8 lg:px-8">
         {STATS.map((stat) => (
           <StatCard key={stat.label} {...stat} />
         ))}
       </div>
     </section>
-  );
+  )
 }

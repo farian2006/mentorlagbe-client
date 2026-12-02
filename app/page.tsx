@@ -1,6 +1,8 @@
 import NavBar from "@/components/navbar";
 import Banner from "@/components/Banner";
 import Pricing from "@/components/Pricing";
+import HowItWorks from "@/components/HowItWorks";
+import GetStarted from "@/components/GetStarted";
 
 export default function Page() {
   return (
@@ -13,6 +15,8 @@ export default function Page() {
         <Banner />
       </div>
       <Pricing/>
+      <HowItWorks/>
+      <GetStarted/>
     </div>
   );
 }

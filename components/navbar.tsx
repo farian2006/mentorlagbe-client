@@ -2,22 +2,50 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
+import { usePathname, useRouter } from "next/navigation"
+import { Menu, X, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
+import { authClient, useSession } from "@/lib/auth-client"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 
-const NAV_LINKS = [
+const navLinks = [
   { name: "Home", href: "/" },
   { name: "Browse Tuitions", href: "/browse-tuitions" },
   { name: "Pricing", href: "/pricing" },
   { name: "How It Works", href: "/how-it-works" },
 ] as const
 
+const DASHBOARD_BY_ROLE: Record<string, string> = {
+  Student: "/dashboard/student",
+  Teacher: "/dashboard/teacher",
+  Admin: "/dashboard/admin",
+}
+
 export default function NavBar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const router = useRouter()
+  const { data: session } = useSession()
+  const user = session?.user
+
+  const handleSignOut = async () => {
+    await authClient.signOut({
+      fetchOptions: {
+        onSuccess: () => {
+          router.push("/")
+        },
+      },
+    })
+  }
+
+  const isLoggedIn = !!user
 
   return (
     <nav className="relative z-20 w-full">
@@ -43,7 +71,7 @@ export default function NavBar() {
           </Link>
 
           <div className="hidden items-center gap-4 md:flex lg:gap-8">
-            {NAV_LINKS.map((link) => {
+            {navLinks.map((link) => {
               const isActive = pathname === link.href
               return (
                 <Link
@@ -69,19 +97,77 @@ export default function NavBar() {
             <div className="hidden md:block">
               <div className="h-5 w-px bg-white/20" />
             </div>
-            <Link
-              href="/auth/sign-in"
-              className="hidden cursor-pointer text-sm font-medium text-blue-400 transition-colors hover:text-blue-300 sm:block"
-            >
-              Sign In
-            </Link>
-            <Link
-            href="/auth/sign-up"
-            >
-            <Button className="hidden cursor-pointer bg-gradient-to-r from-blue-600 via-blue-600 to-blue-600 text-white shadow-lg shadow-blue-500/30 transition-all hover:shadow-blue-500/50 sm:inline-flex">
-              Sign Up
-            </Button>
-            </Link>
+
+            {isLoggedIn ? (
+              <Popover>
+                <PopoverTrigger>
+                  <button
+                    type="button"
+                    className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm transition-colors hover:bg-white/10"
+                    aria-haspopup="true"
+                  >
+                    <Avatar className="size-8">
+                      {user?.image ? (
+                        <AvatarImage src={user.image} alt="User avatar" />
+                      ) : (
+                        <AvatarFallback>
+                          {user?.name?.charAt(0) || "U"}
+                        </AvatarFallback>
+                      )}
+                    </Avatar>
+                    <div className="flex flex-col items-start gap-1 leading-none">
+                      <span className="text-sm font-medium text-white">
+                        {user?.name || "User"}
+                      </span>
+                      <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-medium text-cyan-400">
+                        {(user as { role?: string }).role || "User"}
+                      </span>
+                    </div>
+                    <ChevronDown className="ml-auto size-4 text-gray-400" />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent className="w-56">
+                  <div className="flex flex-col gap-2">
+                    <Link
+                      href="/profile"
+                      className="rounded-lg px-3 py-2.5 text-sm text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
+                    >
+                      Profile
+                    </Link>
+                    <Link
+                      href={
+                        DASHBOARD_BY_ROLE[
+                          (user as { role?: string }).role as string
+                        ] || "/dashboard"
+                      }
+                      className="rounded-lg px-3 py-2.5 text-sm text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
+                    >
+                      Dashboard
+                    </Link>
+                    <button
+                      onClick={handleSignOut}
+                      className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-destructive transition-colors hover:bg-destructive/10"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                </PopoverContent>
+              </Popover>
+            ) : (
+              <>
+                <Link
+                  href="/auth/sign-in"
+                  className="hidden cursor-pointer text-sm font-medium text-blue-400 transition-colors hover:text-blue-300 sm:block"
+                >
+                  Sign In
+                </Link>
+                <Link href="/auth/sign-up">
+                  <Button className="hidden cursor-pointer bg-gradient-to-r from-blue-600 via-blue-600 to-blue-600 text-white shadow-lg shadow-blue-500/30 transition-all hover:shadow-blue-500/50 sm:inline-flex">
+                    Sign Up
+                  </Button>
+                </Link>
+              </>
+            )}
 
             <button
               type="button"
@@ -103,7 +189,7 @@ export default function NavBar() {
             )}
           >
             <div className="flex flex-col gap-1">
-              {NAV_LINKS.map((link) => {
+              {navLinks.map((link) => {
                 const isActive = pathname === link.href
                 return (
                   <Link
@@ -124,16 +210,45 @@ export default function NavBar() {
             </div>
 
             <div className="mt-3 flex items-center gap-3 border-t border-white/10 pt-4 sm:hidden">
-              <Link
-                href="/sign-in"
-                onClick={() => setOpen(false)}
-                className="flex-1 rounded-lg border border-white/10 py-2 text-center text-sm font-medium text-blue-400 transition-colors hover:text-blue-300"
-              >
-                Sign In
-              </Link>
-              <Button className="flex-1 bg-gradient-to-r from-blue-600 via-blue-600 to-blue-600 text-white shadow-lg shadow-blue-500/30">
-                Sign Up
-              </Button>
+              {isLoggedIn ? (
+                <div className="flex-1">
+                  <Link
+                    href="/profile"
+                    className="block rounded-lg border border-white/10 py-2 text-center text-sm font-medium text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    Profile
+                  </Link>
+                  <Link
+                    href={
+                      DASHBOARD_BY_ROLE[
+                        (user as { role?: string }).role as string
+                      ] || "/dashboard"
+                    }
+                    className="mt-2 block rounded-lg border border-white/10 py-2 text-center text-sm font-medium text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    Dashboard
+                  </Link>
+                  <button
+                    onClick={handleSignOut}
+                    className="mt-2 w-full rounded-lg border border-white/10 py-2 text-center text-sm font-medium text-destructive transition-colors hover:bg-destructive/10"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <Link
+                    href="/sign-in"
+                    onClick={() => setOpen(false)}
+                    className="flex-1 rounded-lg border border-white/10 py-2 text-center text-sm font-medium text-blue-400 transition-colors hover:text-blue-300"
+                  >
+                    Sign In
+                  </Link>
+                  <Button className="flex-1 bg-gradient-to-r from-blue-600 via-blue-600 to-blue-600 text-white shadow-lg shadow-blue-500/30">
+                    Sign Up
+                  </Button>
+                </>
+              )}
             </div>
           </div>
         )}

@@ -22,18 +22,21 @@ const navLinks = [
   { name: "How It Works", href: "/how-it-works" },
 ] as const
 
-const DASHBOARD_BY_ROLE: Record<string, string> = {
-  Student: "/dashboard/student",
-  Teacher: "/dashboard/teacher",
-  Admin: "/dashboard/admin",
-}
-
 export default function NavBar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const router = useRouter()
   const { data: session } = useSession()
   const user = session?.user
+
+
+  const userRole = (session?.user as { role?: string })?.role
+
+  const DASHBOARD_BY_ROLE: Record<string, string> = {
+    student: `/dashboard/${(userRole || "student").toLowerCase()}`,
+    teacher: "/dashboard/teacher",
+    admin: "/dashboard/admin",
+  }
 
   const handleSignOut = async () => {
     await authClient.signOut({
@@ -100,31 +103,25 @@ export default function NavBar() {
 
             {isLoggedIn ? (
               <Popover>
-                <PopoverTrigger>
-                  <button
-                    type="button"
-                    className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm transition-colors hover:bg-white/10"
-                    aria-haspopup="true"
-                  >
-                    <Avatar className="size-8">
-                      {user?.image ? (
-                        <AvatarImage src={user.image} alt="User avatar" />
-                      ) : (
-                        <AvatarFallback>
-                          {user?.name?.charAt(0) || "U"}
-                        </AvatarFallback>
-                      )}
-                    </Avatar>
-                    <div className="flex flex-col items-start gap-1 leading-none">
-                      <span className="text-sm font-medium text-white">
-                        {user?.name || "User"}
-                      </span>
-                      <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-medium text-cyan-400">
-                        {(user as { role?: string }).role || "User"}
-                      </span>
-                    </div>
-                    <ChevronDown className="ml-auto size-4 text-gray-400" />
-                  </button>
+                <PopoverTrigger className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm transition-colors hover:bg-white/10">
+                  <Avatar className="size-8">
+                    {user?.image ? (
+                      <AvatarImage src={user.image} alt="User avatar" />
+                    ) : (
+                      <AvatarFallback>
+                        {user?.name?.charAt(0) || "U"}
+                      </AvatarFallback>
+                    )}
+                  </Avatar>
+                  <div className="flex flex-col items-start gap-1 leading-none">
+                    <span className="text-sm font-medium text-white">
+                      {user?.name || "User"}
+                    </span>
+                    <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-medium text-cyan-400">
+                      {(user as { role?: string }).role || "User"}
+                    </span>
+                  </div>
+                  <ChevronDown className="ml-auto size-4 text-gray-400" />
                 </PopoverTrigger>
                 <PopoverContent className="w-56">
                   <div className="flex flex-col gap-2">
@@ -137,7 +134,7 @@ export default function NavBar() {
                     <Link
                       href={
                         DASHBOARD_BY_ROLE[
-                          (user as { role?: string }).role as string
+                          ((user as { role?: string })?.role || "student").toLowerCase()
                         ] || "/dashboard"
                       }
                       className="rounded-lg px-3 py-2.5 text-sm text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
@@ -146,7 +143,7 @@ export default function NavBar() {
                     </Link>
                     <button
                       onClick={handleSignOut}
-                      className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-destructive transition-colors hover:bg-destructive/10"
+                      className="w-full cursor-pointer rounded-lg px-3 py-2.5 text-left text-sm text-destructive transition-colors hover:bg-destructive/10"
                     >
                       Sign Out
                     </button>
@@ -221,7 +218,7 @@ export default function NavBar() {
                   <Link
                     href={
                       DASHBOARD_BY_ROLE[
-                        (user as { role?: string }).role as string
+                        ((user as { role?: string })?.role || "student").toLowerCase()
                       ] || "/dashboard"
                     }
                     className="mt-2 block rounded-lg border border-white/10 py-2 text-center text-sm font-medium text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
@@ -230,7 +227,7 @@ export default function NavBar() {
                   </Link>
                   <button
                     onClick={handleSignOut}
-                    className="mt-2 w-full rounded-lg border border-white/10 py-2 text-center text-sm font-medium text-destructive transition-colors hover:bg-destructive/10"
+                    className="mt-2 w-full cursor-pointer rounded-lg border border-white/10 py-2 text-center text-sm font-medium text-destructive transition-colors hover:bg-destructive/10"
                   >
                     Sign Out
                   </button>

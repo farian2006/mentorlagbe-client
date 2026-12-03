@@ -20,9 +20,9 @@ import {
   Briefcase,
   ClipboardList,
   Users,
+  Settings,
   List,
   CreditCard,
-  GraduationCap,
 } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -47,7 +47,7 @@ const menuItemByRole: Record<string, MenuItem[]> = {
       icon: FileText,
     },
     { name: "Saved Tutions", url: "/dashboard/student/saved", icon: Bookmark },
-    { name: "Update Profile", url: "/dashboard/student/profile", icon: User },
+    { name: "Update Profile", url: "/dashboard/student/profile", icon: Settings },
   ],
   Teacher: [
     {
@@ -62,7 +62,7 @@ const menuItemByRole: Record<string, MenuItem[]> = {
       url: "/dashboard/teacher/applications",
       icon: ClipboardList,
     },
-    { name: "Update Profile", url: "/dashboard/teacher/profile", icon: User },
+    { name: "Update Profile", url: "/dashboard/teacher/profile", icon: Settings },
   ],
   Admin: [
     {

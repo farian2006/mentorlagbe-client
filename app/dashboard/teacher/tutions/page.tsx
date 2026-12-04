@@ -21,10 +21,12 @@ const MyTutionsPage = async () => {
     const posts: TuitionPost[] = await getTutions(`postID=${session.user.id}`)
     tutions = posts.map((post) => ({
       id: post.postId,
+      postId: post.postId,
       title: post.title,
       subject: post.subject,
       mode: post.mode,
       fee: post.monthlyFee,
+      isActive: post.isActive,
       status:
         String(post.approvalStatus) === "approved"
           ? "Approved"

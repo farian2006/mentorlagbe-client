@@ -27,9 +27,24 @@ export const getTutions = async (query = ""): Promise<TuitionPost[]> => {
   return res.json()
 }
 
-export const deleteTution = async (tutionID: string) => {
-  const res = await fetch(`${BASE_URL}/tutions/${tutionID}`, {
+export const deleteTution = async (postId: string) => {
+  const res = await fetch(`${BASE_URL}/tutions/${postId}`, {
     method: "DELETE",
   })
+  return res.json()
+}
+
+export async function toggleTutionStatus(id: string, isActive: boolean) {
+  const res = await fetch(`${BASE_URL}/tutions/${id}/status`, {
+    method: "PATCH",
+    headers: {
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ isActive }),
+    signal: AbortSignal.timeout(15000),
+  })
+  if (!res.ok) {
+    throw new Error(`Failed to toggle tution status (HTTP ${res.status})`)
+  }
   return res.json()
 }

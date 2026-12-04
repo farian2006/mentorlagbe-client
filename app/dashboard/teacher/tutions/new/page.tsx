@@ -117,7 +117,7 @@ const NewTutionPage = () => {
           title: "Tution Posted Successfully",
           description: "Your tution has been posted successfully.",
         })
-        router.push("/dashboard/teacher/my-tutions")
+        router.push("/dashboard/teacher/tutions")
       } catch {
         toast.add({
           title: "Error Posting Tution",

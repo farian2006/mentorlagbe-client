@@ -1,8 +1,21 @@
 "use client"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
+import { useCallback, useState } from "react"
+import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
+import { toast } from "@/components/ui/toast"
 import { DeleteTutionDialogue } from "./DeleteTutionDialogue"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Ellipsis } from "lucide-react"
+import { toggleTutionStatus } from "@/lib/actions/tutions"
 
 type TutionStatus = "Approved" | "Pending"
 
@@ -13,6 +26,8 @@ export interface TutionRow {
   mode: string
   fee: string
   status: TutionStatus
+  isActive: boolean
+  postId: string
 }
 
 type ManageTutionTableProps = {
@@ -25,7 +40,15 @@ const statusBadgeClasses = (status: TutionStatus) =>
     "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
     status === "Approved"
       ? "border-green-500/20 bg-green-500/10 text-green-600"
-      : "border-amber-500/20 bg-amber-500/10 text-amber-600"
+      : "border-amber-500/20 bg-amber-500/10 text-amber-600",
+  )
+
+const toggleBadgeClasses = (isActive: boolean) =>
+  cn(
+    "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
+    isActive
+      ? "border-green-500/20 bg-green-500/10 text-green-600"
+      : "border-amber-500/20 bg-amber-500/10 text-amber-600",
   )
 
 const headClasses =
@@ -51,6 +74,38 @@ function RowActions({ tution }: { tution: TutionRow }) {
 }
 
 export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
+  const router = useRouter()
+  const [tutionList, setTutionList] = useState(tutions)
+
+  const handleToggle = useCallback(
+    async (tution: TutionRow) => {
+      const nextIsActive = !tution.isActive
+      setTutionList((prev) =>
+        prev.map((t) =>
+          t.id === tution.id ? { ...t, isActive: nextIsActive } : t,
+        ),
+      )
+      try {
+        await toggleTutionStatus(tution.id, nextIsActive)
+        toast.add({
+          title: "Status Updated",
+          description: `Tution is now ${nextIsActive ? "Active" : "Closed"}`,
+        })
+      } catch {
+        setTutionList((prev) =>
+          prev.map((t) =>
+            t.id === tution.id ? { ...t, isActive: tution.isActive } : t,
+          ),
+        )
+        toast.add({
+          title: "Error",
+          description: "Failed to update tution status.",
+        })
+      }
+    },
+    [],
+  )
+
   if (loadError) {
     return (
       <div className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
@@ -63,7 +118,7 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
     <div className="space-y-6">
       <div className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
         <ul className="space-y-3 md:hidden">
-          {tutions.map((tution) => (
+          {tutionList.map((tution) => (
             <li
               key={tution.id}
               className="space-y-3 rounded-lg border bg-background p-4"
@@ -94,12 +149,24 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
                   </dt>
                   <dd>{tution.fee}</dd>
                 </div>
+                <div className="col-span-2">
+                  <dt className="text-xs tracking-wider text-muted-foreground uppercase">
+                    Status
+                  </dt>
+                  <dd>
+                    <span className={toggleBadgeClasses(tution.isActive)}>
+                      {tution.isActive ? "Active" : "Closed"}
+                    </span>
+                  </dd>
+                </div>
               </dl>
             </li>
           ))}
-          {tutions.length === 0 && (
+          {tutionList.length === 0 && (
             <li className="space-y-3 rounded-lg border bg-background p-4">
-              <p className="text-sm text-muted-foreground">No tutions found.</p>
+              <p className="text-sm text-muted-foreground">
+                No tutions found.
+              </p>
             </li>
           )}
         </ul>
@@ -112,12 +179,13 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
                 <th className={headClasses}>Subject</th>
                 <th className={headClasses}>Mode</th>
                 <th className={headClasses}>Fee</th>
-                <th className={headClasses}>Status</th>
+                <th className={headClasses}>Post Status</th>
+                <th className={headClasses}>Tution Status</th>
                 <th className={cn(headClasses, "pr-0 text-right")}>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {tutions.map((tution) => (
+              {tutionList.map((tution) => (
                 <tr key={tution.id} className="group border-b last:border-0">
                   <td className="py-4 pr-4 font-medium">{tution.title}</td>
                   <td className="py-4 pr-4">{tution.subject}</td>
@@ -128,17 +196,62 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
                       {tution.status}
                     </span>
                   </td>
+                  <td className="py-4 pr-4 text-center">
+                    <Button
+                      variant={tution.isActive ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => handleToggle(tution)}
+                      className={cn(
+                        "h-7 px-3 text-xs transition-colors",
+                        tution.isActive
+                          ? "border-green-500 bg-green-500/10 text-green-600 hover:bg-green-500 hover:text-white"
+                          : "border-amber-500 bg-amber-500/10 text-amber-600 hover:bg-amber-500 hover:text-white",
+                      )}
+                    >
+                      {tution.isActive ? "Active" : "Closed"}
+                    </Button>
+                  </td>
                   <td className="py-4 text-right">
-                    <div className="flex justify-end">
+                    <div className="flex items-center justify-end gap-2">
                       <RowActions tution={tution} />
+                      <DropdownMenu>
+                        <DropdownMenuTrigger
+                          render={
+                            <Button
+                              variant="ghost"
+                              size="icon-sm"
+                              aria-label={`More actions for ${tution.title}`}
+                              className="text-muted-foreground"
+                            >
+                              <Ellipsis className="size-4" />
+                            </Button>
+                          }
+                        />
+                        <DropdownMenuContent align="end" className="w-44">
+                          <DropdownMenuGroup>
+                            <DropdownMenuLabel>Tution Actions</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                              onClick={() =>
+                                router.push(
+                                  `/dashboard/teacher/applications/${tution.postId}`,
+                                )
+                              }
+                            >
+                              View Applications
+                            </DropdownMenuItem>
+                          </DropdownMenuGroup>
+                          <DropdownMenuSeparator />
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </div>
                   </td>
                 </tr>
               ))}
-              {tutions.length === 0 && (
+              {tutionList.length === 0 && (
                 <tr>
                   <td
-                    colSpan={6}
+                    colSpan={7}
                     className="py-4 text-center text-muted-foreground"
                   >
                     No tutions found.

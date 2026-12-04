@@ -55,7 +55,7 @@ const menuItemByRole: Record<string, MenuItem[]> = {
       url: "/dashboard/teacher/overview",
       icon: LayoutDashboard,
     },
-    { name: "Post Tutions", url: "/dashboard/teacher/post", icon: Plus },
+    { name: "Post Tutions", url: "/dashboard/teacher/tutions/new", icon: Plus },
     { name: "My Tutions", url: "/dashboard/teacher/tutions", icon: Briefcase },
     {
       name: "Applications",

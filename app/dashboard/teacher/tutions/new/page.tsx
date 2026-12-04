@@ -130,7 +130,7 @@ const NewTutionPage = () => {
   )
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4">
+   <div className="flex min-h-screen flex-col items-center justify-center px-4 bg-[radial-gradient(ellipse_at_center,#1a2f4d_0%,#0f1d33_45%,#050a14_100%)]">
       <div className="w-full max-w-4xl px-6 lg:px-8">
         <div className="flex flex-col gap-6 py-6 sm:py-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -158,7 +158,7 @@ const NewTutionPage = () => {
               onSubmit={handleSubmit}
               className="space-y-5 sm:space-y-6"
             >
-              <section className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
+              <section className="rounded-xl border  p-4 shadow-sm sm:p-6">
                 <div className="mb-4 flex items-center gap-3 sm:mb-5">
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                     1
@@ -247,7 +247,7 @@ const NewTutionPage = () => {
                 </div>
               </section>
 
-              <section className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
+              <section className="rounded-xl border  p-4 shadow-sm sm:p-6">
                 <div className="mb-4 flex items-center gap-3 sm:mb-5">
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                     2
@@ -298,7 +298,7 @@ const NewTutionPage = () => {
                 </div>
               </section>
 
-              <section className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
+              <section className="rounded-xl border p-4 shadow-sm sm:p-6">
                 <div className="mb-4 flex items-center gap-3 sm:mb-5">
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                     3

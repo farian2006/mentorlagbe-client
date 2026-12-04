@@ -56,7 +56,7 @@ const TUTOR_PRICING_FIELDS: FormField[] = [
   { name: "daysPerWeek", label: "Days / Week", type: "number", required: true },
 ]
 
-type RawFormData = Omit<TuitionFormData, "mode" | "classLevel"> & {
+export type RawFormData = Omit<TuitionFormData, "mode" | "classLevel"> & {
   mode: string
   classLevel: string
 }

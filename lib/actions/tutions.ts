@@ -17,3 +17,13 @@ export async function createTution(post: TuitionPost) {
   }
   return res.json()
 }
+
+export const getTutions = async(query=''):Promise<TuitionPost[]> => {
+  const res = await fetch(`${BASE_URL}/jobs?${query}`,{
+    cache:"no-store",
+  })
+  if(!res.ok){
+     throw new Error(`Failed to load Tutions (HTTP ${res.status})`)
+  }
+  return res.json()
+}

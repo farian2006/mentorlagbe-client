@@ -48,3 +48,28 @@ export async function toggleTutionStatus(id: string, isActive: boolean) {
   }
   return res.json()
 }
+
+export async function uploadBanner(file: File): Promise<string> {
+  const formData = new FormData()
+  formData.append("image", file)
+
+  const res = await fetch(
+    `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_API_KEY}`,
+    {
+      method: "POST",
+      body: formData,
+      signal: AbortSignal.timeout(30000),
+    }
+  )
+
+  if (!res.ok) {
+    throw new Error(`Imgbb upload failed (HTTP ${res.status})`)
+  }
+
+  const data = await res.json()
+  if (!data.success || !data.data?.url) {
+    throw new Error("Imgbb upload returned no image URL")
+  }
+
+  return data.data.url
+}

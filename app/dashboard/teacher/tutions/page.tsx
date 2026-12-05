@@ -8,20 +8,23 @@ import { TuitionPost } from "@/lib/tuition"
 import { getTutions } from "@/lib/actions/tutions"
 
 const MyTutionsPage = async () => {
+  const session = await getSession()
+
+  if (!session?.user) {
+    redirect("/sign-in")
+  }
+
   let tutions: TutionRow[] = []
   let loadError: string | null = null
 
   try {
-    const session = await getSession()
+    const posts: TuitionPost[] = await getTutions(
+      `teacherId=${session.user.id}`
+    )
 
-    if (!session?.user) {
-      redirect("/sign-in")
-    }
-
-    const posts: TuitionPost[] = await getTutions(`postID=${session.user.id}`)
     tutions = posts.map((post) => ({
-      id: post.postId,
-      postId: post.postId,
+      id: post._id,
+      postId: post._id,
       title: post.title,
       subject: post.subject,
       mode: post.mode,
@@ -38,7 +41,7 @@ const MyTutionsPage = async () => {
   }
 
   return (
-    <div className="space-y-6 ">
+    <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight">My Tutions</h1>

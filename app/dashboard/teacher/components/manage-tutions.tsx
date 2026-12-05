@@ -1,5 +1,5 @@
 "use client"
-import { useCallback, useState } from "react"
+import { startTransition, useCallback, useOptimistic, useState } from "react"
 import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { toast } from "@/components/ui/toast"
@@ -40,7 +40,7 @@ const statusBadgeClasses = (status: TutionStatus) =>
     "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
     status === "Approved"
       ? "border-green-500/20 bg-green-500/10 text-green-600"
-      : "border-amber-500/20 bg-amber-500/10 text-amber-600",
+      : "border-amber-500/20 bg-amber-500/10 text-amber-600"
   )
 
 const toggleBadgeClasses = (isActive: boolean) =>
@@ -48,7 +48,7 @@ const toggleBadgeClasses = (isActive: boolean) =>
     "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
     isActive
       ? "border-green-500/20 bg-green-500/10 text-green-600"
-      : "border-amber-500/20 bg-amber-500/10 text-amber-600",
+      : "border-amber-500/20 bg-amber-500/10 text-amber-600"
   )
 
 const headClasses =
@@ -75,35 +75,37 @@ function RowActions({ tution }: { tution: TutionRow }) {
 
 export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
   const router = useRouter()
-  const [tutionList, setTutionList] = useState(tutions)
+
+  const [tutionList, setOptimisticActive] = useOptimistic(
+    tutions,
+    (state, update: { id: string; isActive: boolean }) =>
+      state.map((t) =>
+        t.id === update.id ? { ...t, isActive: update.isActive } : t
+      )
+  )
 
   const handleToggle = useCallback(
-    async (tution: TutionRow) => {
+    (tution: TutionRow) => {
       const nextIsActive = !tution.isActive
-      setTutionList((prev) =>
-        prev.map((t) =>
-          t.id === tution.id ? { ...t, isActive: nextIsActive } : t,
-        ),
-      )
-      try {
-        await toggleTutionStatus(tution.id, nextIsActive)
-        toast.add({
-          title: "Status Updated",
-          description: `Tution is now ${nextIsActive ? "Active" : "Closed"}`,
-        })
-      } catch {
-        setTutionList((prev) =>
-          prev.map((t) =>
-            t.id === tution.id ? { ...t, isActive: tution.isActive } : t,
-          ),
-        )
-        toast.add({
-          title: "Error",
-          description: "Failed to update tution status.",
-        })
-      }
+
+      startTransition(async () => {
+        setOptimisticActive({ id: tution.id, isActive: nextIsActive })
+        try {
+          await toggleTutionStatus(tution.id, nextIsActive)
+          toast.add({
+            title: "Status Updated",
+            description: `Tution is now ${nextIsActive ? "Active" : "Closed"}`,
+          })
+           router.refresh()
+        } catch {
+          toast.add({
+            title: "Error",
+            description: "Failed to update tution status.",
+          })
+        }
+      })
     },
-    [],
+    [router, setOptimisticActive]
   )
 
   if (loadError) {
@@ -164,9 +166,7 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
           ))}
           {tutionList.length === 0 && (
             <li className="space-y-3 rounded-lg border bg-background p-4">
-              <p className="text-sm text-muted-foreground">
-                No tutions found.
-              </p>
+              <p className="text-sm text-muted-foreground">No tutions found.</p>
             </li>
           )}
         </ul>
@@ -205,7 +205,7 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
                         "h-7 px-3 text-xs transition-colors",
                         tution.isActive
                           ? "border-green-500 bg-green-500/10 text-green-600 hover:bg-green-500 hover:text-white"
-                          : "border-amber-500 bg-amber-500/10 text-amber-600 hover:bg-amber-500 hover:text-white",
+                          : "border-amber-500 bg-amber-500/10 text-amber-600 hover:bg-amber-500 hover:text-white"
                       )}
                     >
                       {tution.isActive ? "Active" : "Closed"}
@@ -229,16 +229,21 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
                         />
                         <DropdownMenuContent align="end" className="w-44">
                           <DropdownMenuGroup>
-                            <DropdownMenuLabel>Tution Actions</DropdownMenuLabel>
+                            <DropdownMenuLabel>
+                              Tution Actions
+                            </DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
                               onClick={() =>
                                 router.push(
-                                  `/dashboard/teacher/applications/${tution.postId}`,
+                                  `/dashboard/teacher/applications/${tution.postId}`
                                 )
                               }
                             >
                               View Applications
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              View Details
                             </DropdownMenuItem>
                           </DropdownMenuGroup>
                           <DropdownMenuSeparator />

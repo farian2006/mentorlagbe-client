@@ -42,6 +42,7 @@ export interface TuitionFormData {
 }
 
 export interface TuitionPost {
+  _id?:string
   title: string
   subject: string
   classLevel: ClassLevel

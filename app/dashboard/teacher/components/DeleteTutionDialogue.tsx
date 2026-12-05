@@ -37,14 +37,30 @@ export function DeleteTutionDialogue({
     }
   }
   const handleDelete = async () => {
-    const res = await deleteTution(tution.id)
-    if (res.deletedCount) {
-      setOpen(false)
+    try {
+      console.log("Deleting tution with id:", tution.id)
+      const res = await deleteTution(tution.id)
+      console.log("Delete response:", res)
+      const deleted = res?.deletedCount || res?.success
+      if (deleted) {
+        setOpen(false)
+        toast.add({
+          title: "Tution Deleted",
+          description: "This Tution Has Been Permanently Deleted",
+        })
+        router.refresh()
+      } else {
+        toast.add({
+          title: "Delete Failed",
+          description: "Could not delete this tution. Please try again.",
+        })
+      }
+    } catch (err) {
+      console.error("Delete error:", err)
       toast.add({
-        title: "Tution Deleted",
-        description: "This Tution Has Been Permanently Deleted",
+        title: "Delete Failed",
+        description: "Could not delete this tution. Please try again.",
       })
-      router.refresh();
     }
   }
   return (

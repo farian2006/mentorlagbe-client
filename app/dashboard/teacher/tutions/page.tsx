@@ -18,17 +18,23 @@ const MyTutionsPage = async () => {
   let loadError: string | null = null
 
   try {
-    const posts: TuitionPost[] = await getTutions(
-      `teacherId=${session.user.id}`
-    )
+    const teacherId = session?.user?.id
+    if (!teacherId) {
+      redirect("/sign-in")
+    }
+
+    const posts: TuitionPost[] = await getTutions(`teacherId=${teacherId}`)
 
     tutions = posts.map((post) => ({
-      id: post._id,
-      postId: post._id,
+      id: post._id ?? post.postId,
+      postId: post.postId,
       title: post.title,
       subject: post.subject,
       mode: post.mode,
       fee: post.monthlyFee,
+      level: post.classLevel,
+      location: post.location,
+      daysPerWeek: post.daysPerWeek,
       isActive: post.isActive,
       status:
         String(post.approvalStatus) === "approved"

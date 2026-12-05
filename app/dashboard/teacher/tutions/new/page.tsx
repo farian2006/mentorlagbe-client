@@ -117,7 +117,6 @@ const NewTutionPage = () => {
 
       try {
         setIsUploadingBanner(true)
-
         let bannerUrl: string | undefined
         if (bannerFile) {
           bannerUrl = await uploadBanner(bannerFile)
@@ -134,7 +133,8 @@ const NewTutionPage = () => {
         })
         router.push("/dashboard/teacher/tutions")
         router.refresh()
-      } catch {
+      } catch (err) {
+        console.error("Failed to post tution:", err)
         toast.add({
           title: "Error Posting Tution",
           description:

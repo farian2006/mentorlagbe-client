@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { toast } from "@/components/ui/toast"
 import { DeleteTutionDialogue } from "./DeleteTutionDialogue"
+import UpdateTutionDialogue from "./UpdateTutionDialogue"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -25,6 +26,9 @@ export interface TutionRow {
   subject: string
   mode: string
   fee: string
+  level: string
+  location: string
+  daysPerWeek: string
   status: TutionStatus
   isActive: boolean
   postId: string
@@ -55,19 +59,34 @@ const headClasses =
   "pb-3 pr-4 text-xs uppercase tracking-wider font-semibold text-muted-foreground whitespace-nowrap"
 
 function RowActions({ tution }: { tution: TutionRow }) {
-  const [open, setOpen] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
+  const [updateOpen, setUpdateOpen] = useState(false)
   return (
     <div className="flex items-center gap-2">
-      <Button variant="default" size="sm" className="h-8 px-3">
+      <Button
+        variant="default"
+        size="sm"
+        className="h-8 px-3"
+        onClick={() => setUpdateOpen(true)}
+      >
         Update
       </Button>
-      <Button variant="destructive" size="sm" onClick={() => setOpen(true)}>
+      <Button
+        variant="destructive"
+        size="sm"
+        onClick={() => setDeleteOpen(true)}
+      >
         Delete
       </Button>
+      <UpdateTutionDialogue
+        tution={tution}
+        open={updateOpen}
+        onOpenChange={setUpdateOpen}
+      />
       <DeleteTutionDialogue
         tution={tution}
-        open={open}
-        onOpenChange={setOpen}
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
       />
     </div>
   )
@@ -87,17 +106,17 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
   const handleToggle = useCallback(
     (tution: TutionRow) => {
       const nextIsActive = !tution.isActive
-
       startTransition(async () => {
         setOptimisticActive({ id: tution.id, isActive: nextIsActive })
         try {
-          await toggleTutionStatus(tution.id, nextIsActive)
+          const res: any = await toggleTutionStatus(tution.id, nextIsActive)
+          if (res && res.success === false) throw new Error(res.error)
           toast.add({
             title: "Status Updated",
             description: `Tution is now ${nextIsActive ? "Active" : "Closed"}`,
           })
-           router.refresh()
-        } catch {
+        } catch (err) {
+          console.error("Toggle error:", err)
           toast.add({
             title: "Error",
             description: "Failed to update tution status.",
@@ -105,7 +124,7 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
         }
       })
     },
-    [router, setOptimisticActive]
+    [setOptimisticActive]
   )
 
   if (loadError) {
@@ -120,9 +139,9 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
     <div className="space-y-6">
       <div className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
         <ul className="space-y-3 md:hidden">
-          {tutionList.map((tution) => (
+          {tutionList.map((tution, index) => (
             <li
-              key={tution.id}
+              key={`${tution.id}-${index}`}
               className="space-y-3 rounded-lg border bg-background p-4"
             >
               <div className="item-start flex justify-between gap-3">
@@ -185,8 +204,11 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
               </tr>
             </thead>
             <tbody>
-              {tutionList.map((tution) => (
-                <tr key={tution.id} className="group border-b last:border-0">
+              {tutionList.map((tution, index) => (
+                <tr
+                  key={`${tution.id}-${index}`}
+                  className="group border-b last:border-0"
+                >
                   <td className="py-4 pr-4 font-medium">{tution.title}</td>
                   <td className="py-4 pr-4">{tution.subject}</td>
                   <td className="py-4 pr-4">{tution.mode}</td>
@@ -242,9 +264,7 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
                             >
                               View Applications
                             </DropdownMenuItem>
-                            <DropdownMenuItem>
-                              View Details
-                            </DropdownMenuItem>
+                            <DropdownMenuItem>View Details</DropdownMenuItem>
                           </DropdownMenuGroup>
                           <DropdownMenuSeparator />
                         </DropdownMenuContent>

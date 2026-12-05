@@ -17,7 +17,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "Browse Tuitions", href: "/browse-tuitions" },
+  { name: "Browse Tutions", href: "/browse-tutions" },
   { name: "Pricing", href: "/pricing" },
   { name: "How It Works", href: "/how-it-works" },
 ] as const

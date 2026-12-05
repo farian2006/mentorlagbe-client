@@ -1,4 +1,7 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+const BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:5000"
 
 import { TuitionPost } from "@/lib/tuition"
 
@@ -45,6 +48,32 @@ export async function toggleTutionStatus(id: string, isActive: boolean) {
   })
   if (!res.ok) {
     throw new Error(`Failed to toggle tution status (HTTP ${res.status})`)
+  }
+  return res.json()
+}
+
+export async function updateTution(
+  id: string,
+  data: Partial<{
+    title: string
+    subject: string
+    mode: string
+    fee: string
+    level: string
+    location: string
+    daysPerWeek: string
+  }>
+) {
+  const res = await fetch(`${BASE_URL}/tutions/${id}`, {
+    method: "PATCH",
+    headers: {
+      "content-type": "application/json",
+    },
+    body: JSON.stringify(data),
+    signal: AbortSignal.timeout(15000),
+  })
+  if (!res.ok) {
+    throw new Error(`Failed to update tution (HTTP ${res.status})`)
   }
   return res.json()
 }

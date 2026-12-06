@@ -22,6 +22,7 @@ import { Mail, MapPin, Upload } from "lucide-react"
 import { toast } from "@/components/ui/toast"
 import { createTution, uploadBanner } from "@/lib/actions/tutions"
 import { useRouter } from "next/navigation"
+import Image from "next/image"
 
 type FormField = {
   name: keyof Omit<TuitionFormData, "banner" | "mode" | "classLevel">
@@ -118,6 +119,7 @@ const NewTutionPage = () => {
       try {
         setIsUploadingBanner(true)
         let bannerUrl: string | undefined
+        console.log(bannerFile);
         if (bannerFile) {
           bannerUrl = await uploadBanner(bannerFile)
         }
@@ -144,7 +146,7 @@ const NewTutionPage = () => {
         setIsUploadingBanner(false)
       }
     },
-    [form, teacherId]
+    [form, teacherId,bannerFile]
   )
 
   return (
@@ -349,9 +351,11 @@ const NewTutionPage = () => {
                     <div
                       className="flex min-h-[160px] flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-input bg-muted/30 px-4 py-6 text-center text-sm text-muted-foreground transition-colors"
                     >
-                      <img
+                      <Image
                         src={bannerPreview}
                         alt="Banner preview"
+                        width={100}
+                        height={100}
                         className="max-w-full max-h-[160px] object-contain rounded-lg"
                       />
                       <p className="font-medium text-foreground">

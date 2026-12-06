@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
 import {
@@ -25,9 +24,10 @@ import {
   Wifi,
   Building2,
 } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 const FilterLabel = ({ label }: { label: string }) => (
-  <label className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1 block">
+  <label className="mb-1 block text-xs font-medium tracking-wider text-gray-400 uppercase">
     {label}
   </label>
 )
@@ -45,7 +45,7 @@ const TutionFilterSelect = ({
   onChange: (value: string) => void
   placeholder: string
 }) => (
-  <div className="flex flex-col w-full">
+  <div className="flex w-full flex-col">
     <FilterLabel label={label} />
     <Select
       id={`filter-${label.toLowerCase().replace(" ", "-")}`}
@@ -65,9 +65,13 @@ const TutionFilterSelect = ({
 )
 
 const TutionCard = ({ tution }: { tution: TuitionPost }) => {
+  const router = useRouter()
+
+  const handleViewTutionDetails = (tutionId: string) => {
+    router.push(`/browse-tutions/${tutionId}`)
+  }
   return (
     <Card className="group flex h-full flex-col gap-0 overflow-hidden rounded-xl border border-white/5 bg-[#111] p-0 transition hover:border-white/15 hover:shadow-lg hover:shadow-black/40">
-    
       <div className="relative aspect-video w-full overflow-hidden bg-[#1a1a1d]">
         <Image
           src={tution.banner ?? "/placeholder-banner.png"}
@@ -121,14 +125,14 @@ const TutionCard = ({ tution }: { tution: TuitionPost }) => {
           </span>
           <span className="text-xs text-gray-500"> / month</span>
         </div>
-        <Link href={`/browse-tutions/${tution._id ?? tution.postId}`}>
-          <Button
-            size="sm"
-            className="rounded-lg bg-white px-4 font-medium text-black hover:bg-gray-200"
-          >
-            Details
-          </Button>
-        </Link>
+        <Button
+          type="button"
+          onClick={() => handleViewTutionDetails(tution._id ?? tution.postId)}
+          size="sm"
+          className="rounded-lg bg-white px-4 font-medium text-black hover:bg-gray-200"
+        >
+          Details
+        </Button>
       </CardFooter>
     </Card>
   )
@@ -195,7 +199,6 @@ const BrowseTutionsPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Search Bar Row */}
       <div className="mt-5 w-full px-6">
         <div className="flex w-full flex-col gap-4 rounded-xl border border-white/5 bg-[#111] p-3 sm:flex-row sm:items-start sm:gap-6">
           <div className="relative flex-1">
@@ -213,7 +216,6 @@ const BrowseTutionsPage = () => {
         </div>
       </div>
 
-      {/* Filters Row (separated from search bar) */}
       <div className="mt-5 w-full px-6">
         <div className="flex w-full flex-col gap-4 rounded-xl border border-white/5 bg-[#111] p-3 sm:flex-row sm:items-center sm:justify-between">
           <TutionFilterSelect
@@ -236,7 +238,7 @@ const BrowseTutionsPage = () => {
             onChange={setSelectedMode}
             placeholder="All Modes"
           />
-          <div className="flex w-full sm:w-auto items-center gap-2">
+          <div className="flex w-full items-center gap-2 sm:w-auto">
             <Button
               onClick={handleReset}
               variant="default"
@@ -268,10 +270,7 @@ const BrowseTutionsPage = () => {
             </div>
           ) : (
             filteredTutions.map((tution) => (
-              <TutionCard
-                key={tution._id ?? tution.postId}
-                tution={tution}
-              />
+              <TutionCard key={tution._id ?? tution.postId} tution={tution} />
             ))
           )}
         </div>

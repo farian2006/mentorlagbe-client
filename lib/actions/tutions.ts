@@ -3,6 +3,7 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   "http://localhost:5000"
 
+import { TutionRow } from "@/app/dashboard/teacher/components/manage-tutions"
 import { TuitionPost } from "@/lib/tuition"
 
 export async function createTution(post: TuitionPost) {
@@ -101,4 +102,16 @@ export async function uploadBanner(file: File): Promise<string> {
   }
 
   return data.data.url
+}
+
+export const getTutionById = async (tutionId: string) => {
+  const res = await fetch(`${BASE_URL}/tutions/${tutionId}`)
+
+  if (res.status === 404) return null
+
+  if (!res.ok) {
+    throw new Error(`${res.status}`)
+  }
+
+  return res.json()
 }

@@ -1,6 +1,4 @@
-"use client"
-
-import { useRouter } from "next/navigation"
+import { redirect } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -21,13 +19,23 @@ import {
   Sparkles,
 } from "lucide-react"
 
-export default function PaymentPage() {
-  const router = useRouter()
+export default async function PaymentPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ canceled?: string; currency?: string }>
+}) {
+  const { canceled } = await searchParams
 
-  const handlePay = () => {
-    // TODO: Replace with Stripe Checkout redirect once Stripe is integrated
-    router.push("/payment/stripe-checkout")
+  if (canceled) {
+    console.log(
+      "Order canceled -- continue to shop around and check out when you're ready."
+    )
   }
+
+  // const handlePay = () => {
+  //   // TODO: Replace with Stripe Checkout redirect once Stripe is integrated
+  //   redirect("/payment/stripe-checkout")
+  // }
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#080D18] px-4 py-12 text-white">
@@ -37,7 +45,7 @@ export default function PaymentPage() {
       <div className="relative z-10 mx-auto w-full max-w-5xl">
         <header className="mb-12 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-cyan-400 to-blue-600">
               <Sparkles className="h-5 w-5 text-white" />
             </div>
 
@@ -177,18 +185,22 @@ export default function PaymentPage() {
             </CardContent>
 
             <CardFooter className="flex flex-col gap-4 px-6 pb-6 sm:px-7 sm:pb-7">
-              <Button
-                onClick={handlePay}
-                className="h-12 w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-sm font-bold text-white shadow-lg shadow-cyan-500/20 transition-all hover:scale-[1.02] hover:shadow-cyan-500/30"
-              >
-                <CreditCard className="mr-2 h-4 w-4" />
-                Proceed to Payment
-              </Button>
+              <form action="/api/checkout_sessions" method="POST">
+                <section>
+                  <Button
+                    type="submit"
+                    className="h-12 w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-sm font-bold text-white shadow-lg shadow-cyan-500/20 transition-all hover:scale-[1.02] hover:shadow-cyan-500/30"
+                  >
+                    <CreditCard className="mr-2 h-4 w-4" />
+                    Proceed to Payment
+                  </Button>
+                </section>
+              </form>
 
-              <div className="flex items-center justify-center gap-2 text-xs text-gray-500">
+              <p className="flex items-center gap-2 text-cyan-300">
                 <LockKeyhole className="h-3.5 w-3.5" />
-                Encrypted and secure payment
-              </div>
+                Powered By Stripe
+              </p>
 
               <Link
                 href="/pricing"

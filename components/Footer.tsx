@@ -16,7 +16,7 @@ const FOOTER_LINKS = [
     title: "Platform",
     items: [
       { name: "Home", href: "/" },
-      { name: "Browse Tuitions", href: "/browse-tuitions" },
+      { name: "Browse Tuitions", href: "/browse-tutions" },
       { name: "Pricing", href: "/pricing" },
       { name: "How It Works", href: "/how-it-works" },
     ],

@@ -3,8 +3,18 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   "http://localhost:5000"
 
-import { TutionRow } from "@/app/dashboard/teacher/components/manage-tutions"
 import { TuitionPost } from "@/lib/tuition"
+import { getSession } from "../core/server"
+import { json } from "better-auth"
+
+type Input = {
+  tutionId: string
+  studentName: string
+  studentEmail: string
+  preferredSchedule: string
+  studentPhone: string
+  studentNote: string
+}
 
 export async function createTution(post: TuitionPost) {
   const res = await fetch(`${BASE_URL}/tutions`, {
@@ -113,5 +123,55 @@ export const getTutionById = async (tutionId: string) => {
     throw new Error(`${res.status}`)
   }
 
+  const text = await res.text()
+  if (!text) return null
+  return JSON.parse(text)
+}
+
+export async function submitApplication(input: Input) {
+  const session = await getSession()
+  let tution
+  try {
+    tution = await getTutionById(input.tutionId)
+  } catch {
+    return { ok: false, message: "Could not verify tuition. Please try again." }
+  }
+
+  if (!tution) {
+    return { ok: false, message: "Tution Not Found." }
+  }
+
+  const res = await fetch(`${BASE_URL}/applications`, {
+    method: "POST",
+    headers: { "Content-type": "application/json" },
+    body: JSON.stringify({
+      studentName: input.studentName,
+      studentEmail: input.studentEmail,
+      studentPhone: input.studentPhone,
+      preferredSchedule: input.preferredSchedule,
+      studentNote: input.studentNote,
+      tutionId: input.tutionId,
+      tutionTitle: tution.title,
+      subject: tution.subject,
+      monthlyFee: tution.monthlyFee,
+      tutorEmail: tution.tutorEmail,
+      userId: session?.user.id,
+      status: "pending",
+    }),
+  })
+  if (res.status === 409) {
+    return { ok: false, message: "You already applied to this tuition." }
+  }
+  if (!res.ok) {
+    return { ok: false, message: "Could not submit. Please try again." }
+  }
+
+  return { ok: true }
+}
+
+export const getApplicationCount = async (
+  query = ""
+): Promise<{ count: number }> => {
+  const res = await fetch(`${BASE_URL}/applications/count?${query}`)
   return res.json()
 }

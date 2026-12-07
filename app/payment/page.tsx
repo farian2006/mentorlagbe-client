@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
+import { getSession } from "@/lib/core/server"
 import {
   Card,
   CardContent,
@@ -18,12 +19,23 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react"
+import { toast } from "@/components/ui/toast"
 
 export default async function PaymentPage({
   searchParams,
 }: {
   searchParams: Promise<{ canceled?: string; currency?: string }>
 }) {
+  const session = await getSession()
+
+  if (session?.user?.plan === "pro") {
+    redirect("/pricing")
+    toast.add({
+      title: "Already a Pro Member",
+      description: "You already have an active Pro subscription.",
+    })
+  }
+
   const { canceled } = await searchParams
 
   if (canceled) {

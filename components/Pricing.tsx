@@ -3,6 +3,8 @@
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
+import { toast } from "@/components/ui/toast"
+import { useSession } from "@/lib/auth-client"
 
 const FEATURES_STARTER = [
   "Up to 2 tuition posts (Tutor)",
@@ -27,6 +29,7 @@ function PlanCard({
   cta,
   href,
   variant = "default",
+  onClick,
 }: {
   title: string
   badge?: string
@@ -35,6 +38,7 @@ function PlanCard({
   features: readonly string[]
   cta: React.ReactNode
   href: string
+  onClick?: (e: React.MouseEvent) => void
   variant?: "default" | "recommended"
 }) {
   return (
@@ -121,7 +125,7 @@ function PlanCard({
         ))}
       </ul>
 
-      <Link href={href} className="mt-auto w-full">
+      <Link href={href} onClick={onClick} className="mt-auto w-full">
         <Button
           className={cn(
             "w-full",
@@ -138,6 +142,18 @@ function PlanCard({
 }
 
 export default function Pricing() {
+  const { data: session } = useSession()
+
+  const handleUpgrade = (e: React.MouseEvent) => {
+    if (session?.user?.plan === "pro") {
+      e.preventDefault()
+      toast.add({
+        title: "Already a Pro Member",
+        description: "You already have an active Pro subscription.",
+      })
+      return
+    }
+  }
   return (
     <section className="relative w-full overflow-hidden py-20 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -177,6 +193,7 @@ export default function Pricing() {
             cta="Upgrade to Pro →"
             variant="recommended"
             href="/payment"
+            onClick={handleUpgrade}
           />
         </div>
       </div>

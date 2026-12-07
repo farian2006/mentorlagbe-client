@@ -31,6 +31,9 @@ const DASHBOARD_BY_ROLE: Record<string, string> = {
 const badgeBase =
   "whitespace-nowrap rounded-full border border-cyan-500/30 bg-cyan-500/10 font-medium capitalize text-cyan-400"
 
+const goldenBadgeBase =
+  "whitespace-nowrap rounded-full border border-amber-500/30 bg-amber-500/10 font-medium capitalize text-amber-400"
+
 function UserBadges({
   role,
   plan,
@@ -42,11 +45,15 @@ function UserBadges({
 }) {
   return (
     <div className={cn("flex flex-wrap items-center gap-1.5", className)}>
-      <span className={cn(badgeBase, "px-2.5 py-0.5 text-xs")}>
+      <span className={cn(
+        badgeBase,
+        "px-2.5 py-0.5 text-xs"
+      )}>
         {role || "User"}
       </span>
       {plan && (
-        <span className={cn(badgeBase, "px-2.5 py-0.5 text-xs")}>{plan}</span>
+        <span className={cn(  plan === "pro" ? goldenBadgeBase : badgeBase, 
+          "px-2.5 py-0.5 text-xs")}>{plan}</span>
       )}
     </div>
   )
@@ -151,7 +158,10 @@ export default function NavBar() {
                     </span>
                     <div className="flex items-center gap-1">
                       <span
-                        className={cn(badgeBase, "px-2 py-0.5 text-[10px]")}
+                        className={cn(
+                          plan === "pro" ? goldenBadgeBase : badgeBase,
+                          "px-2 py-0.5 text-[10px]"
+                        )}
                       >
                         {role || "User"}
                       </span>
@@ -267,7 +277,6 @@ export default function NavBar() {
               })}
             </div>
 
-            {/* Signed-out actions (signed-in users use the avatar menu) */}
             {!isLoggedIn && (
               <div className="mt-3 flex items-center gap-3 border-t border-white/10 pt-4 sm:hidden">
                 <Link

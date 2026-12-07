@@ -8,5 +8,11 @@ export const checkoutVerify = async (sessionId: string) => {
     },
     body: JSON.stringify({ sessionId }),
   })
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}))
+    throw new Error(errorData.message || `Payment verification failed (${res.status})`)
+  }
+
   return res.json()
 }

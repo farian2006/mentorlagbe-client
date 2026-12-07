@@ -5,6 +5,14 @@ import { getSession } from "@/lib/core/server"
 
 export async function POST() {
   const useSession = await getSession()
+
+  if (useSession?.user?.plan === "pro") {
+    return NextResponse.json(
+      { error: "You already have an active Pro subscription." },
+      { status: 409 }
+    )
+  }
+
   try {
     const headersList = await headers()
     const origin = headersList.get("origin")
@@ -26,6 +34,7 @@ export async function POST() {
         planName: "MentorLagbe Pro",
       },
       success_url: `${origin}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/payment/failure?error=Payment%20canceled`,
       integration_identifier: "mentorLagbe-pro-plan",
     })
     return NextResponse.redirect(session.url as string, 303)

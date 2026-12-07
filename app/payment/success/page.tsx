@@ -13,22 +13,42 @@ export default async function CheckOutSuccessPage({
   const { session_id } = await searchParams
 
   if (!session_id) {
-    throw new Error("Please provide a valid session_id (`cs_test_...`)")
+   return redirect("/payment/failure?error=Missing%20session%20ID")
   }
 
-  const { status, payment_status, customer_email, metadata, payment_intent } =
-    await stripe.checkout.sessions.retrieve(session_id, {
+  let session
+  try {
+    session = await stripe.checkout.sessions.retrieve(session_id, {
       expand: ["line_items", "payment_intent"],
     })
+  } catch {
+    return redirect(
+      "/payment/failure?error=Unable%20to%20verify%20payment%20session"
+    )
+  }
 
-  if (status === "open") {
+  if (session.status === "open") {
     return redirect("/")
   }
 
-  if (status === "complete" && payment_status === "paid") {
-    const result = await checkoutVerify(session_id)
+  if (session.status === "complete" && session.payment_status === "paid") {
+    let result
+    try {
+      result = await checkoutVerify(session_id)
+    } catch {
+      return redirect(
+        "/payment/failure?error=Payment%20verification%20failed"
+      )
+    }
 
-    console.log(result)
+    if (!result?.success) {
+      const message = result?.message || "Payment verification failed"
+      return redirect(
+        `/payment/failure?error=${encodeURIComponent(message)}`
+      )
+    }
+
+    const { customer_email, metadata, payment_intent, payment_status } = session
 
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#080D19] px-4 py-16">
@@ -47,12 +67,12 @@ export default async function CheckOutSuccessPage({
               </span>
 
               <h1 className="text-3xl font-bold text-white sm:text-4xl">
-                You're Now Pro!
+                You&apos;re Now Pro!
               </h1>
 
               <p className="mt-4 max-w-sm text-sm leading-7 text-gray-400">
                 Thank you for choosing MentorLagbe. Your payment has been
-                received successfully, and you're ready to enjoy your Pro
+                received successfully, and you&apos;re ready to enjoy your Pro
                 membership.
               </p>
 

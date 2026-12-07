@@ -1,11 +1,10 @@
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
   "http://localhost:5000"
 
 import { TuitionPost } from "@/lib/tuition"
 import { getSession } from "../core/server"
-import { json } from "better-auth"
+
 
 type Input = {
   tutionId: string
@@ -175,3 +174,4 @@ export const getApplicationCount = async (
   const res = await fetch(`${BASE_URL}/applications/count?${query}`)
   return res.json()
 }
+

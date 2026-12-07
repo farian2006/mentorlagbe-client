@@ -1,21 +1,22 @@
-"use client";
+"use client"
 
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import Link from "next/link"
 
 const FEATURES_STARTER = [
   "Up to 2 tuition posts (Tutor)",
   "Up to 5 tuition bookmarks (Student)",
   "Direct tuition applications",
   "Basic profile & search filters",
-] as const;
+] as const
 
 const FEATURES_PRO = [
   "Unlimited tuition posts & bookmarks",
   "Golden PRO verification badge",
   "Priority listing in search & category filters",
   "Priority applicant notifications & reviews",
-] as const;
+] as const
 
 function PlanCard({
   title,
@@ -24,15 +25,17 @@ function PlanCard({
   priceSuffix,
   features,
   cta,
+  href,
   variant = "default",
 }: {
-  title: string;
-  badge?: string;
-  price: string;
-  priceSuffix?: string;
-  features: readonly string[];
-  cta: React.ReactNode;
-  variant?: "default" | "recommended";
+  title: string
+  badge?: string
+  price: string
+  priceSuffix?: string
+  features: readonly string[]
+  cta: React.ReactNode
+  href: string
+  variant?: "default" | "recommended"
 }) {
   return (
     <div
@@ -40,7 +43,7 @@ function PlanCard({
         "relative flex flex-col rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm",
         variant === "recommended"
           ? "border-cyan-500/50 shadow-[0_0_30px_rgba(6,182,212,0.15)]"
-          : "hover:border-white/20 transition-border",
+          : "transition-border hover:border-white/20"
       )}
     >
       {badge && (
@@ -49,13 +52,13 @@ function PlanCard({
             "absolute top-0 right-0 mt-4 mr-4 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-semibold text-gray-300",
             variant === "recommended"
               ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-400"
-              : "",
+              : ""
           )}
         >
           {variant === "recommended" ? (
             <>
               <svg
-                className="w-3 h-3 text-cyan-400"
+                className="h-3 w-3 text-cyan-400"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -77,6 +80,7 @@ function PlanCard({
       )}
 
       <h3 className="mb-2 text-xl font-bold text-white">{title}</h3>
+
       <p className="mb-8 text-sm text-gray-400">
         {title === "Starter Plan"
           ? "Perfect for students and tutors looking to test the platform."
@@ -85,14 +89,18 @@ function PlanCard({
 
       <div className="mb-8 flex items-baseline gap-1">
         <span className="text-4xl font-extrabold text-white">{price}</span>
-        {priceSuffix && <span className="text-sm font-medium text-gray-400">{priceSuffix}</span>}
+        {priceSuffix && (
+          <span className="text-sm font-medium text-gray-400">
+            {priceSuffix}
+          </span>
+        )}
       </div>
 
-      <ul className="space-y-4 mb-8">
+      <ul className="mb-8 space-y-4">
         {features.map((feature) => (
           <li key={feature} className="flex items-start gap-3">
             <svg
-              className="w-5 h-5 shrink-0 text-cyan-400"
+              className="h-5 w-5 shrink-0 text-cyan-400"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -105,43 +113,50 @@ function PlanCard({
                 d="M5 13l4 4L19 7"
               />
             </svg>
-            <span className="text-sm text-gray-300 leading-relaxed">{feature}</span>
+
+            <span className="text-sm leading-relaxed text-gray-300">
+              {feature}
+            </span>
           </li>
         ))}
       </ul>
 
-      <Button
-        className={cn(
-          "w-full",
-          variant === "recommended"
-            ? "bg-gradient-to-r from-cyan-500 via-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all"
-            : "border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white transition-all",
-        )}
-      >
-        {cta}
-      </Button>
+      <Link href={href} className="mt-auto w-full">
+        <Button
+          className={cn(
+            "w-full",
+            variant === "recommended"
+              ? "bg-gradient-to-r from-cyan-500 via-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/30 transition-all hover:shadow-cyan-500/50"
+              : "border border-white/10 bg-white/5 text-gray-300 transition-all hover:bg-white/10 hover:text-white"
+          )}
+        >
+          {cta}
+        </Button>
+      </Link>
     </div>
-  );
+  )
 }
 
 export default function Pricing() {
   return (
-    <section className="relative w-full py-20 lg:py-32 overflow-hidden">
+    <section className="relative w-full overflow-hidden py-20 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="mb-16 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[10px] font-semibold text-cyan-400">
             PRICING
           </span>
-          <h2 className="mt-6 text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+
+          <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             Choose Your Plan
           </h2>
-          <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-gray-400">
             Simple, transparent plans designed for committed students and
             ambitious academic tutors.
           </p>
         </div>
 
-        <div className="grid w-full gap-8 lg:grid-cols-2 lg:max-w-5xl lg:mx-auto items-center">
+        <div className="grid w-full items-center gap-8 lg:mx-auto lg:max-w-5xl lg:grid-cols-2">
           <PlanCard
             title="Starter Plan"
             badge="Free Forever"
@@ -150,7 +165,9 @@ export default function Pricing() {
             features={FEATURES_STARTER}
             cta="Get Started Free"
             variant="default"
+            href="/auth/sign-up"
           />
+
           <PlanCard
             title="MentorLagbe PRO"
             badge="Recommended"
@@ -159,9 +176,10 @@ export default function Pricing() {
             features={FEATURES_PRO}
             cta="Upgrade to Pro →"
             variant="recommended"
+            href="/payment"
           />
         </div>
       </div>
     </section>
-  );
+  )
 }

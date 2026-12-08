@@ -1,10 +1,8 @@
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "http://localhost:5000"
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
 import { TuitionPost } from "@/lib/tuition"
 import { getSession } from "../core/server"
-
+import { error } from "console"
 
 type Input = {
   tutionId: string
@@ -175,3 +173,16 @@ export const getApplicationCount = async (
   return res.json()
 }
 
+export const getFeaturedTutions = async () => {
+  try {
+    const res = await fetch(`${BASE_URL}/featured-tutions`, {
+      cache: "no-store",
+    })
+
+    if (!res.ok) throw new Error(`Request failed: ${res.status}`)
+    return await res.json()
+  } catch (error) {
+    console.error(error)
+    return []
+  }
+}

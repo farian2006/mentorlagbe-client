@@ -2,7 +2,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
 import { TuitionPost } from "@/lib/tuition"
 import { getSession } from "../core/server"
-
+import { error } from "console"
 
 type Input = {
   tutionId: string
@@ -125,11 +125,25 @@ export const getTutionById = async (tutionId: string) => {
   return JSON.parse(text)
 }
 
+export const getTutionByPostId = async (postId: string) => {
+  const res = await fetch(`${BASE_URL}/tutions/by-post-id/${postId}`)
+  if (res.status === 404) {
+    return null
+  }
+  if (!res.ok) {
+    throw new Error(`${res.status}`)
+  }
+
+  const text = await res.text()
+  if (!text) return null
+  return JSON.parse(text)
+}
+
 export async function submitApplication(input: Input) {
   const session = await getSession()
   let tution
   try {
-    tution = await getTutionById(input.tutionId)
+    tution = await getTutionByPostId(input.tutionId)
   } catch {
     return { ok: false, message: "Could not verify tuition. Please try again." }
   }

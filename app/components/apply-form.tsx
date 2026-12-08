@@ -56,7 +56,6 @@ export function ApplyForm({
 
     try {
       const form = new FormData(e.currentTarget)
-      console.log(FormData);
       const result = await submitApplication({
         ...hidden,
         studentName: String(form.get("studentName")),

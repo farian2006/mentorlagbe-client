@@ -25,7 +25,8 @@ const ApplyPage = async ({ params }: { params: Promise<{ id: string }> }) => {
         defaultName={session.user.name}
         defaultEmail={session.user.email}
         hidden={{
-          tutionId: tution.postId,
+          tutionId: tution._id,
+          teacherId:tution.postId,
           tutionTitle: tution.title,
           subject: tution.subject,
           monthlyFee: tution.monthlyFee,

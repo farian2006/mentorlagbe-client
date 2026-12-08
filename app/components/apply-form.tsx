@@ -13,6 +13,7 @@ import { submitApplication } from "@/lib/actions/tutions"
 
 type HiddenData = {
   tutionId: string
+  teacherId: string
   tutionTitle: string
   subject: string
   monthlyFee: string
@@ -65,21 +66,20 @@ export function ApplyForm({
         studentNote: String(form.get("studentNote")),
       })
 
-
       setIsSubmitting(false)
 
       if (!result.ok) {
-       toast.add({
+        toast.add({
           title: "Something Went Wrong",
           description: result.message || "",
         })
         return
       }
 
-     toast.add({
-          title: "Application Submitted Successfully",
-          description: "",
-        })
+      toast.add({
+        title: "Application Submitted Successfully",
+        description: "",
+      })
       router.push("/browse-tutions")
     } catch {
       setIsSubmitting(false)

@@ -1,6 +1,5 @@
 "use client"
 import { startTransition, useCallback, useOptimistic, useState } from "react"
-import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { toast } from "@/components/ui/toast"
 import { DeleteTutionDialogue } from "./DeleteTutionDialogue"
@@ -17,6 +16,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Ellipsis } from "lucide-react"
 import { toggleTutionStatus } from "@/lib/actions/tutions"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 type TutionStatus = "Approved" | "Pending"
 
@@ -61,6 +62,7 @@ const headClasses =
 function RowActions({ tution }: { tution: TutionRow }) {
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [updateOpen, setUpdateOpen] = useState(false)
+
   return (
     <div className="flex items-center gap-2">
       <Button
@@ -94,7 +96,6 @@ function RowActions({ tution }: { tution: TutionRow }) {
 
 export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
   const router = useRouter()
-
   const [tutionList, setOptimisticActive] = useOptimistic(
     tutions,
     (state, update: { id: string; isActive: boolean }) =>
@@ -126,6 +127,10 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
     },
     [setOptimisticActive]
   )
+
+  const handleViewTutionDetails = (tutionId: string) => {
+    router.push(`/browse-tutions/${tutionId}`)
+  }
 
   if (loadError) {
     return (
@@ -255,16 +260,21 @@ export function ManageTutions({ tutions, loadError }: ManageTutionTableProps) {
                               Tution Actions
                             </DropdownMenuLabel>
                             <DropdownMenuSeparator />
+                            <Link href="/dashboard/teacher/applications">
+                              <DropdownMenuItem>
+                                View Applications
+                              </DropdownMenuItem>
+                            </Link>
                             <DropdownMenuItem
+                              className="cursor-pointer"
                               onClick={() =>
-                                router.push(
-                                  `/dashboard/teacher/applications/${tution.postId}`
+                                handleViewTutionDetails(
+                                  tution.id ?? tution.postId
                                 )
                               }
                             >
-                              View Applications
+                              View Details
                             </DropdownMenuItem>
-                            <DropdownMenuItem>View Details</DropdownMenuItem>
                           </DropdownMenuGroup>
                           <DropdownMenuSeparator />
                         </DropdownMenuContent>

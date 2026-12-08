@@ -15,12 +15,10 @@ import {
   LayoutDashboard,
   FileText,
   Bookmark,
-  User,
   Plus,
   Briefcase,
   ClipboardList,
   Users,
-  Settings,
   List,
   CreditCard,
 } from "lucide-react"
@@ -47,7 +45,6 @@ const menuItemByRole: Record<string, MenuItem[]> = {
       icon: FileText,
     },
     { name: "Saved Tutions", url: "/dashboard/student/saved", icon: Bookmark },
-    { name: "Update Profile", url: "/dashboard/student/profile", icon: Settings },
   ],
   Teacher: [
     {
@@ -58,11 +55,10 @@ const menuItemByRole: Record<string, MenuItem[]> = {
     { name: "Post Tutions", url: "/dashboard/teacher/tutions/new", icon: Plus },
     { name: "My Tutions", url: "/dashboard/teacher/tutions", icon: Briefcase },
     {
-      name: "Applications",
+      name: "Manage Applications",
       url: "/dashboard/teacher/applications",
       icon: ClipboardList,
     },
-    { name: "Update Profile", url: "/dashboard/teacher/profile", icon: Settings },
   ],
   Admin: [
     {

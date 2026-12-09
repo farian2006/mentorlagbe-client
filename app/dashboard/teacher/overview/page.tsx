@@ -97,7 +97,7 @@ const TeacherOverviewPage = async () => {
       {loadError && <p className="text-sm text-red-500">{loadError}</p>}
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <StatCard label="Total Tuitions" icon={BookOpen}>
+        <StatCard label="Total Tuitions" icon={BookOpen} hint="">
           <span className="text-4xl font-bold">{stats.totalTutions}</span>
         </StatCard>
 

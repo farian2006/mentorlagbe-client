@@ -9,6 +9,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { useEffect } from "react"
 import { authClient, useSession } from "@/lib/auth-client"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import {
@@ -84,6 +85,12 @@ export function DashBoardSideBar() {
   const user = session?.user
 
   const router = useRouter()
+
+  useEffect(() => {
+    if (!isPending && !session?.user) {
+      router.replace("/auth/sign-in")
+    }
+  }, [isPending, session, router])
 
   const role: string = session?.user?.role || "Student"
 

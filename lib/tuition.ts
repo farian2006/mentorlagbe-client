@@ -72,3 +72,16 @@ export const initialTuitionFormData: TuitionFormData = {
   description: "",
   banner: null,
 }
+
+export type MyApplication = {
+  _id: string
+  userId: string
+  tutionId: string
+  tutionTitle: string
+  subject?: string
+  monthlyFee?: string | number
+  tutorEmail?: string
+  preferredSchedule: string
+  studentNote?: string
+  status?: "pending" | "approved" | "rejected"
+}

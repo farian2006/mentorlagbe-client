@@ -14,7 +14,6 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import {
   LayoutDashboard,
   FileText,
-  Bookmark,
   Plus,
   Briefcase,
   ClipboardList,
@@ -44,7 +43,6 @@ const menuItemByRole: Record<string, MenuItem[]> = {
       url: "/dashboard/student/applications",
       icon: FileText,
     },
-    { name: "Saved Tutions", url: "/dashboard/student/saved", icon: Bookmark },
   ],
   Teacher: [
     {

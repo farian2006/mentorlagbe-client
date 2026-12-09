@@ -66,6 +66,8 @@ export function ApplyForm({
         studentNote: String(form.get("studentNote")),
       })
 
+      console.log(result);
+
       setIsSubmitting(false)
 
       if (!result.ok) {

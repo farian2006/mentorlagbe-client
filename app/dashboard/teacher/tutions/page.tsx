@@ -23,6 +23,7 @@ const MyTutionsPage = async () => {
       redirect("/sign-in")
     }
 
+   
     const posts: TuitionPost[] = await getTutions(`teacherId=${teacherId}`)
 
     tutions = posts.map((post) => ({

@@ -1,11 +1,7 @@
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
 export const getApplication = async (teacherId?: string) => {
-  const url = teacherId
-    ? `${BASE_URL}/applications?teacherId=${teacherId}`
-    : `${BASE_URL}/applications`
-
-  const res = await fetch(url)
+  const res = await fetch(`${BASE_URL}/applications?teacherId=${teacherId}`)
   if (!res.ok) {
     throw new Error("Could not load applications")
   }

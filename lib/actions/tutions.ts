@@ -200,3 +200,14 @@ export const getFeaturedTutions = async () => {
     return []
   }
 }
+
+export const getTeacherStats = async (teacherId: string) => {
+  const res = await fetch(`${BASE_URL}/teachers/${teacherId}/stats`, {
+    cache: "no-store",
+  })
+  if (!res.ok) {
+    throw new Error(`Failed to load stats (HTTP ${res.status})`)
+  }
+
+  return (await res.json()) as { totalTutions: number; totalApplicants: number }
+}

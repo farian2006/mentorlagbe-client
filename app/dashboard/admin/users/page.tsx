@@ -28,6 +28,7 @@ const AdminUserManagementPage = async () => {
             <tr className="border-b border-[#29292f] bg-[#1a1a20] text-left text-[11px] tracking-wider text-gray-500 uppercase">
               <th className="px-5 py-4 font-medium">User Name</th>
               <th className="px-5 py-4 font-medium">Email Address</th>
+              <th className="px-5 py-4 font-medium">Plan</th>
               <th className="px-5 py-4 font-medium">Role</th>
 
               <th className="px-5 py-4 text-right font-medium">Actions</th>
@@ -45,6 +46,7 @@ const AdminUserManagementPage = async () => {
                 </td>
 
                 <td className="px-5 py-5 text-gray-400">{user.email || "-"}</td>
+                <td className="px-5 py-5 text-gray-400">{user.plan?.toLocaleUpperCase() || "-"}</td>
 
                 <td className="px-5 py-5">
                   <span

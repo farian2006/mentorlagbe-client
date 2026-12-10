@@ -1,10 +1,10 @@
 
-const AdminDashboardPage = () => {
+const AdminOverViewPage = () => {
     return (
         <div>
-            Admin Dashboard
+            Admin Over View
         </div>
     );
 };
 
-export default AdminDashboardPage;
+export default AdminOverViewPage;

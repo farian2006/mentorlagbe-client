@@ -29,14 +29,15 @@ export const auth = betterAuth({
       },
     },
   },
-  socialProviders:{
-    google:{
+  socialProviders: {
+    google: {
       clientId: process.env.GOOGLE_CLIENT_ID as string,
-      clientSecret:process.env.GOOGLE_CLIENT_SECRET as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
       mapProfileToUser: (profile) => ({
-        role:"Student",
-        plan:"free",
-      }) 
-    }
-  }
+        role: "Student",
+        plan: "free",
+      }),
+    },
+  },
+ 
 })

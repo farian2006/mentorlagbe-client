@@ -36,7 +36,7 @@ const menuItemByRole: Record<string, MenuItem[]> = {
   Student: [
     {
       name: "Overview",
-      url: "/dashboard/student/overview",
+      url: "/dashboard/student",
       icon: LayoutDashboard,
     },
     {
@@ -48,7 +48,7 @@ const menuItemByRole: Record<string, MenuItem[]> = {
   Teacher: [
     {
       name: "Overview",
-      url: "/dashboard/teacher/overview",
+      url: "/dashboard/teacher",
       icon: LayoutDashboard,
     },
     { name: "Post Tutions", url: "/dashboard/teacher/tutions/new", icon: Plus },
@@ -62,7 +62,7 @@ const menuItemByRole: Record<string, MenuItem[]> = {
   Admin: [
     {
       name: "Overview",
-      url: "/dashboard/admin/overview",
+      url: "/dashboard/admin",
       icon: LayoutDashboard,
     },
     { name: "User Management", url: "/dashboard/admin/users", icon: Users },

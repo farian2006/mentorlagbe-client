@@ -88,7 +88,18 @@ export default function ProfilePage() {
                 <div className="rounded-lg bg-violet-500/15 p-2 text-violet-400">
                   <UserRound className="h-4 w-4" />
                 </div>
-                <h3 className="font-semibold text-white">Personal Details</h3>
+                <div className="flex gap-175">
+                  <h3 className="font-semibold text-white">Personal Details</h3>
+                  <div className="flex gap-2">
+                  <h3 className="font-semibold text-white">
+                    {session?.user.role?.toUpperCase()}
+                  </h3>
+                  |
+                  <h3 className="font-semibold text-white">
+                    {session?.user.plan?.toLocaleUpperCase()}
+                  </h3>
+                  </div>
+                </div>
               </div>
 
               <div className="grid gap-6 md:grid-cols-2">

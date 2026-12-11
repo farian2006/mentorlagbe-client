@@ -30,7 +30,7 @@ export const updateTutionStatus = async (
   id: string,
   approvalStatus: TutionStatus
 ) => {
-  const res = await fetch(`${BASE_URL}/tutions/${id}/status`, {
+  const res = await fetch(`${BASE_URL}/tutions/${id}/status/admin`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ approvalStatus }),

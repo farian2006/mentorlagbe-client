@@ -45,7 +45,7 @@ export const deleteTution = async (postId: string) => {
 }
 
 export async function toggleTutionStatus(id: string, isActive: boolean) {
-  const res = await fetch(`${BASE_URL}/tutions/${id}/status`, {
+  const res = await fetch(`${BASE_URL}/tutions/${id}/status/teacher`, {
     method: "PATCH",
     headers: {
       "content-type": "application/json",

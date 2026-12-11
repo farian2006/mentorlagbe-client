@@ -122,8 +122,7 @@ function StatCard({
 export default function Banner() {
   return (
     <section
-      className="relative -mt-16 flex min-h-[600px] w-full flex-col overflow-hidden bg-cover bg-center bg-no-repeat pt-16 lg:min-h-[700px]"
-      style={{ backgroundImage: 'url("/assests/background.png")' }}
+      className="relative -mt-16 flex min-h-[600px] w-full flex-col overflow-hidden pt-16 lg:min-h-[700px]"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
 

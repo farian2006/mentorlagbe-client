@@ -63,50 +63,52 @@ const CATEGORIES = [
 
 export default function Features() {
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="text-center mb-12">
-          <span
-            className={cn(
-              "inline-flex items-center rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[10px] font-medium text-cyan-400 uppercase tracking-wider"
-            )}
-          >
-            Top Categories
-          </span>
-          <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Popular Subjects
-          </h2>
-        </div>
+    <section>
+      <section className="px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 text-center">
+            <span
+              className={cn(
+                "inline-flex items-center rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[10px] font-medium tracking-wider text-cyan-400 uppercase"
+              )}
+            >
+              Top Categories
+            </span>
+            <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Popular Subjects
+            </h2>
+          </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 gap-6 lg:grid-cols-6 lg:gap-8">
-          {CATEGORIES.map((category) => {
-            const Icon = category.icon
-            return (
-              <div
-                key={category.name}
-                className={cn(
-                  "flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-6 text-center hover:border-cyan-500/50 hover:bg-white/10 transition-all",
-                  category.border
-                )}
-              >
+          <div className="grid grid-cols-2 gap-4 gap-6 sm:grid-cols-3 lg:grid-cols-6 lg:gap-8">
+            {CATEGORIES.map((category) => {
+              const Icon = category.icon
+              return (
                 <div
+                  key={category.name}
                   className={cn(
-                    "flex h-12 w-12 items-center justify-center rounded-lg",
-                    category.bg,
-                    category.color
+                    "flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-6 text-center transition-all hover:border-cyan-500/50 hover:bg-white/10",
+                    category.border
                   )}
                 >
-                  <Icon size={20} strokeWidth={2} />
+                  <div
+                    className={cn(
+                      "flex h-12 w-12 items-center justify-center rounded-lg",
+                      category.bg,
+                      category.color
+                    )}
+                  >
+                    <Icon size={20} strokeWidth={2} />
+                  </div>
+                  <h3 className="text-sm font-medium text-white">
+                    {category.name}
+                  </h3>
+                  <p className="text-xs text-gray-500">{category.count}</p>
                 </div>
-                <h3 className="text-sm font-medium text-white">
-                  {category.name}
-                </h3>
-                <p className="text-xs text-gray-500">{category.count}</p>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
-      </div>
+      </section>
     </section>
   )
 }

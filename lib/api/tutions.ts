@@ -32,17 +32,21 @@ export const updateTutionStatus = async (
 ) => {
   const res = await fetch(`${BASE_URL}/tutions/${id}/status`, {
     method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ approvalStatus }),
   })
 
-  const data = await res.json()
-
   if (!res.ok) {
-    throw new Error(data.message || "Failed to update tution status")
+    const contentType = res.headers.get("content-type") || ""
+    if (contentType.includes("application/json")) {
+      const data = await res.json()
+      throw new Error(
+        data.error || data.message || `Failed to update (${res.status})`
+      )
+    }
+    const text = await res.text()
+    throw new Error(text || `Failed to update (${res.status})`)
   }
 
-  return data
+  return res.json()
 }

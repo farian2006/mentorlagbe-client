@@ -27,6 +27,11 @@ export const auth = betterAuth({
         defaultValue: "free",
         input: true,
       },
+      phone: {
+        type: "string",
+        required: false,
+        input: true,
+      },
     },
   },
   socialProviders: {
@@ -39,5 +44,4 @@ export const auth = betterAuth({
       }),
     },
   },
- 
 })

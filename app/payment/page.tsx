@@ -28,6 +28,10 @@ export default async function PaymentPage({
 }) {
   const session = await getSession()
 
+  if (!session?.user) {
+    redirect("/auth/sign-in?callbackUrl=/payment")
+  }
+
   if (session?.user?.plan === "pro") {
     redirect("/pricing")
     toast.add({
@@ -43,11 +47,6 @@ export default async function PaymentPage({
       "Order canceled -- continue to shop around and check out when you're ready."
     )
   }
-
-  // const handlePay = () => {
-  //   // TODO: Replace with Stripe Checkout redirect once Stripe is integrated
-  //   redirect("/payment/stripe-checkout")
-  // }
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#080D18] px-4 py-12 text-white">

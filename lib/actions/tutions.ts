@@ -2,7 +2,6 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
 import { TuitionPost } from "@/lib/tuition"
 import { getSession } from "../core/server"
-import { error } from "console"
 
 type Input = {
   tutionId: string

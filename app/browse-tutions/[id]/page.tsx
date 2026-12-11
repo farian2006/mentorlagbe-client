@@ -6,8 +6,6 @@ import Image from "next/image"
 import { MapPin, CalendarDays, Wifi, Building2, Briefcase } from "lucide-react"
 import { ApplyButton } from "@/components/apply-button"
 
-
-
 type TutionDetailsPageProps = {
   params: Promise<{ id: string }>
 }
@@ -50,17 +48,13 @@ const InfoSection = ({
   )
 }
 
-
 const TutionDetailsPage = async ({ params }: TutionDetailsPageProps) => {
   const { id } = await params
   const tution = await getTutionById(id)
- 
- 
+
   if (!tution) {
     notFound()
   }
-
-  
 
   const isOnline = tution.mode === "online"
 
@@ -90,9 +84,12 @@ const TutionDetailsPage = async ({ params }: TutionDetailsPageProps) => {
             <p className="mt-1 truncate text-sm text-gray-400">
               {tution.tutorName} · {tution.subject}
             </p>
+            <p className="mt-1 truncate text-sm text-gray-400">
+              {tution.tutorEmail}
+            </p>
           </div>
 
-         <ApplyButton tutionId={tution._id ?? tution.postId} />
+          <ApplyButton tutionId={tution._id ?? tution.postId} />
         </div>
       </div>
 

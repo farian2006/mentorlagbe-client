@@ -13,7 +13,6 @@ import {
 import { Input } from "@/components/ui/input"
 import { Select, Option } from "@/components/ui/select"
 import { Search } from "lucide-react"
-import { getTutions } from "@/lib/actions/tutions"
 import { TuitionPost, CLASS_LEVELS, MODES } from "@/lib/tuition"
 import Image from "next/image"
 import {
@@ -25,6 +24,7 @@ import {
   Building2,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { getBrowseTutions } from "@/lib/actions/tutions"
 
 const FilterLabel = ({ label }: { label: string }) => (
   <label className="mb-1 block text-xs font-medium tracking-wider text-gray-400 uppercase">
@@ -70,6 +70,7 @@ const TutionCard = ({ tution }: { tution: TuitionPost }) => {
   const handleViewTutionDetails = (tutionId: string) => {
     router.push(`/browse-tutions/${tutionId}`)
   }
+
   return (
     <Card className="group flex h-full flex-col gap-0 overflow-hidden rounded-xl border border-white/5 bg-[#111] p-0 transition hover:border-white/15 hover:shadow-lg hover:shadow-black/40">
       <div className="relative aspect-video w-full overflow-hidden bg-[#1a1a1d]">
@@ -152,12 +153,10 @@ const BrowseTutionsPage = () => {
 
     const fetchTutions = async () => {
       try {
-        const allTutions = await getTutions()
-        const approvedActive = allTutions.filter(
-          (t) => t.isActive === true && String(t.approvalStatus) === "approved"
-        )
+        const browseTutions = await getBrowseTutions()
+
         if (mounted) {
-          setTutions(approvedActive)
+          setTutions(browseTutions)
           setLoadError(null)
         }
       } catch (error) {
@@ -167,11 +166,14 @@ const BrowseTutionsPage = () => {
           )
         }
       } finally {
-        if (mounted) setIsLoading(false)
+        if (mounted) {
+          setIsLoading(false)
+        }
       }
     }
 
     fetchTutions()
+
     return () => {
       mounted = false
     }
@@ -180,13 +182,17 @@ const BrowseTutionsPage = () => {
   const filteredTutions = useMemo(() => {
     return tutions.filter((t) => {
       const q = searchQuery.trim().toLowerCase()
+
       const matchesSearch =
         q === "" ||
         t.title.toLowerCase().includes(q) ||
         t.subject.toLowerCase().includes(q)
+
       const matchesClassLevel =
         selectedClassLevel === "" || t.classLevel === selectedClassLevel
+
       const matchesMode = selectedMode === "" || t.mode === selectedMode
+
       return matchesSearch && matchesClassLevel && matchesMode
     })
   }, [tutions, searchQuery, selectedClassLevel, selectedMode])
@@ -228,6 +234,7 @@ const BrowseTutionsPage = () => {
             onChange={setSelectedClassLevel}
             placeholder="All Class Levels"
           />
+
           <TutionFilterSelect
             label="Mode"
             value={selectedMode}
@@ -238,6 +245,7 @@ const BrowseTutionsPage = () => {
             onChange={setSelectedMode}
             placeholder="All Modes"
           />
+
           <div className="flex w-full items-center gap-2 sm:w-auto">
             <Button
               onClick={handleReset}
@@ -262,7 +270,7 @@ const BrowseTutionsPage = () => {
         </div>
       )}
 
-      {!isLoading && (
+      {!isLoading && !loadError && (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredTutions.length === 0 ? (
             <div className="col-span-3 flex flex-col items-center justify-center py-12 text-muted-foreground">

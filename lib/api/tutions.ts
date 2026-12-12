@@ -1,3 +1,6 @@
+"use server"
+import { authFetch } from "../core/server"
+
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
 export type TutionStatus = "pending" | "approved" | "rejected"
@@ -15,9 +18,8 @@ export type Tution = {
 }
 
 export const getTutions = async (): Promise<Tution[]> => {
-  const res = await fetch(`${BASE_URL}/tutions`, {
-    cache: "no-store",
-  })
+  const api = `${BASE_URL}/tutions`
+  const res = await authFetch(api);
 
   if (!res.ok) {
     throw new Error("Failed to fetch tution posts")
@@ -30,7 +32,8 @@ export const updateTutionStatus = async (
   id: string,
   approvalStatus: TutionStatus
 ) => {
-  const res = await fetch(`${BASE_URL}/tutions/${id}/status/admin`, {
+  const api = `${BASE_URL}/tutions/${id}/status/admin`
+  const res = await authFetch(api, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ approvalStatus }),

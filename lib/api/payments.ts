@@ -1,3 +1,5 @@
+import { authFetch } from "../core/server"
+
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
 export type Payment = {
@@ -12,9 +14,8 @@ export type Payment = {
 }
 
 export const getPayments = async (): Promise<Payment[]> => {
-  const res = await fetch(`${BASE_URL}/payments`, {
-    cache: "no-store",
-  })
+  const api = `${BASE_URL}/payments`
+  const res = await authFetch(api)
 
   if (!res.ok) {
     throw new Error("Failed to fetch transactions")

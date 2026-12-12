@@ -1,3 +1,6 @@
+"use server"
+import { authFetch } from "../core/server"
+
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
 
 export async function uploadProfileImage(file: File): Promise<string> {
@@ -34,7 +37,8 @@ export async function updateProfileData(
     image?: string
   }
 ) {
-  const res = await fetch(`${BASE_URL}/users/${userId}/profile`, {
+  const api = `${BASE_URL}/users/${userId}/profile`
+  const res = await authFetch(api, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",

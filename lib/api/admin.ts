@@ -1,3 +1,5 @@
+import { authFetch } from "../core/server"
+
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
 export type AdminOverview = {
@@ -11,7 +13,8 @@ export type AdminOverview = {
 }
 
 export const getAdminOverview = async (): Promise<AdminOverview> => {
-  const res = await fetch(`${BASE_URL}/admin/overview`, {
+  const api = `${BASE_URL}/admin/overview`
+  const res = await authFetch(api, {
     cache: "no-store",
   })
 

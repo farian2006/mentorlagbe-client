@@ -1,9 +1,12 @@
+"use server"
+import { authFetch } from "../core/server"
 import { MyApplication } from "../tuition"
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
 export const getApplication = async (teacherId?: string) => {
-  const res = await fetch(`${BASE_URL}/applications?teacherId=${teacherId}`)
+  const api = `${BASE_URL}/applications?teacherId=${teacherId}`
+  const res = await authFetch(api)
   if (!res.ok) {
     throw new Error("Could not load applications")
   }
@@ -16,7 +19,8 @@ export const updateApplicationStatus = async (
   status: string,
   userId: string
 ) => {
-  const res = await fetch(`${BASE_URL}/applications/${id}`, {
+  const api = `${BASE_URL}/applications/${id}`
+  const res = await authFetch(api, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ status, userId }),
@@ -30,7 +34,8 @@ export const updateApplicationStatus = async (
 export const getStudentApplications = async (
   userId: string
 ): Promise<MyApplication[]> => {
-  const res = await fetch(`${BASE_URL}/students/${userId}/applications`, {
+  const api = `${BASE_URL}/students/${userId}/applications`
+  const res = await authFetch(api, {
     cache: "no-store",
   })
   if (!res.ok) {
@@ -40,7 +45,8 @@ export const getStudentApplications = async (
 }
 
 export const deleteApplication = async (id: string, userId: string) => {
-  const res = await fetch(`${BASE_URL}/applications/${id}?userId=${userId}`, {
+  const api = `${BASE_URL}/applications/${id}?userId=${userId}`
+  const res = await authFetch(api, {
     method: "DELETE",
   })
   if (res.status === 404) {

@@ -1,7 +1,8 @@
+"use server"
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
 import { TuitionPost } from "@/lib/tuition"
-import { getSession } from "../core/server"
+import { authFetch, getSession } from "../core/server"
 
 type Input = {
   tutionId: string
@@ -13,7 +14,8 @@ type Input = {
 }
 
 export async function createTution(post: TuitionPost) {
-  const res = await fetch(`${BASE_URL}/tutions`, {
+  const api = `${BASE_URL}/tutions`
+  const res = await authFetch(api, {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -27,8 +29,23 @@ export async function createTution(post: TuitionPost) {
   return res.json()
 }
 
+export const getBrowseTutions = async () => {
+  const api = `${BASE_URL}/tutions/browse`
+
+  const res = await fetch(api, {
+    cache: "no-store",
+  })
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch browse tutions")
+  }
+
+  return res.json()
+}
+
 export const getTutions = async (query = ""): Promise<TuitionPost[]> => {
-  const res = await fetch(`${BASE_URL}/tutions?${query}`, {
+  const api = `${BASE_URL}/tutions?${query}`
+  const res = await authFetch(api, {
     cache: "no-store",
   })
   if (!res.ok) {
@@ -38,14 +55,16 @@ export const getTutions = async (query = ""): Promise<TuitionPost[]> => {
 }
 
 export const deleteTution = async (postId: string) => {
-  const res = await fetch(`${BASE_URL}/tutions/${postId}`, {
+  const api = `${BASE_URL}/tutions/${postId}`
+  const res = await authFetch(api, {
     method: "DELETE",
   })
   return res.json()
 }
 
 export async function toggleTutionStatus(id: string, isActive: boolean) {
-  const res = await fetch(`${BASE_URL}/tutions/${id}/status/teacher`, {
+  const api = `${BASE_URL}/tutions/${id}/status/teacher`
+  const res = await authFetch(api, {
     method: "PATCH",
     headers: {
       "content-type": "application/json",
@@ -71,7 +90,8 @@ export async function updateTution(
     daysPerWeek: string
   }>
 ) {
-  const res = await fetch(`${BASE_URL}/tutions/${id}`, {
+  const api = `${BASE_URL}/tutions/${id}`
+  const res = await authFetch(api, {
     method: "PATCH",
     headers: {
       "content-type": "application/json",
@@ -111,7 +131,8 @@ export async function uploadBanner(file: File): Promise<string> {
 }
 
 export const getTutionById = async (tutionId: string) => {
-  const res = await fetch(`${BASE_URL}/tutions/${tutionId}`)
+  const api = `${BASE_URL}/tutions/${tutionId}`
+  const res = await fetch(api)
 
   if (res.status === 404) return null
 
@@ -125,7 +146,8 @@ export const getTutionById = async (tutionId: string) => {
 }
 
 export const getTutionByPostId = async (postId: string) => {
-  const res = await fetch(`${BASE_URL}/tutions/by-post-id/${postId}`)
+  const api = `${BASE_URL}/tutions/by-post-id/${postId}`
+  const res = await authFetch(api)
   if (res.status === 404) {
     return null
   }
@@ -151,7 +173,8 @@ export async function submitApplication(input: Input) {
     return { ok: false, message: "Tution Not Found." }
   }
 
-  const res = await fetch(`${BASE_URL}/applications`, {
+  const api = `${BASE_URL}/applications`
+  const res = await authFetch(api, {
     method: "POST",
     headers: { "Content-type": "application/json" },
     body: JSON.stringify({
@@ -182,7 +205,8 @@ export async function submitApplication(input: Input) {
 export const getApplicationCount = async (
   query = ""
 ): Promise<{ count: number }> => {
-  const res = await fetch(`${BASE_URL}/applications/count?${query}`)
+  const api = `${BASE_URL}/applications/count?${query}`
+  const res = await authFetch(api)
   return res.json()
 }
 
@@ -201,7 +225,8 @@ export const getFeaturedTutions = async () => {
 }
 
 export const getTeacherStats = async (teacherId: string) => {
-  const res = await fetch(`${BASE_URL}/teachers/${teacherId}/stats`, {
+  const api = `${BASE_URL}/teachers/${teacherId}/stats`
+  const res = await authFetch(api, {
     cache: "no-store",
   })
   if (!res.ok) {

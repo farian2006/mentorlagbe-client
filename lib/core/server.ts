@@ -35,5 +35,8 @@ export const authFetch = async (api: string, options: RequestInit = {}) => {
       authorization: `Bearer ${token}`,
     },
   })
+  if (res.status === 401 || res.status === 403) {
+    redirect("/unauthorized")
+  }
   return res
 }

@@ -44,7 +44,7 @@ export const getBrowseTutions = async () => {
 }
 
 export const getTutions = async (query = ""): Promise<TuitionPost[]> => {
-  const api = `${BASE_URL}/tutions?${query}`
+  const api = `${BASE_URL}/tutions/teacher?${query}`
   const res = await authFetch(api, {
     cache: "no-store",
   })

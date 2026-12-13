@@ -24,3 +24,16 @@ export const updateUserRole = async (
   })
   return res.json()
 }
+export async function uploadImageToImgbb(file: File): Promise<string> {
+  const body = new FormData()
+  body.append("image", file)
+
+  const res = await fetch(
+    `https://api.imgbb.com/1/upload?key=${process.env.IMGBB_API_KEY}`,
+    { method: "POST", body }
+  )
+  if (!res.ok) throw new Error("Image upload failed")
+
+  const json = await res.json()
+  return json.data.url
+}

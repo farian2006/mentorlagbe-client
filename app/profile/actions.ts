@@ -1,39 +1,34 @@
 "use server"
 
-import { uploadImageToImgbb, updateUserProfile } from "@/lib/api/users"
 import { revalidatePath } from "next/cache"
+import { uploadImageToImgbb } from "@/lib/api/users"
+import { updateProfileData } from "@/lib/api/profile"
 
-export async function uploadProfileImage(
-  userId: string,
-  file: File
-): Promise<{ url?: string; error?: string }> {
+export async function updateProfileAction(formData: FormData) {
+  const userId = String(formData.get("userId") ?? "")
+  const name = String(formData.get("name") ?? "").trim()
+  const phone = String(formData.get("phone") ?? "").trim()
+  const file = formData.get("image")
+
+  if (!userId || !name) {
+    return { success: false, message: "User ID and name are required" }
+  }
+
   try {
-    const url = await uploadImageToImgbb(file)
-    await updateUserProfile(userId, { image: url })
-    revalidatePath("/profile")
-    return { url }
-  } catch (e) {
-    return {
-      error: e instanceof Error ? e.message : "Image upload failed",
+    let image: string | undefined
+
+    if (file instanceof File && file.size > 0) {
+      image = await uploadImageToImgbb(file)
     }
-  }
-}
 
-export async function updateProfileData(
-  userId: string,
-  data: {
-    name?: string
-    email?: string
-    phone?: string
-  }
-): Promise<{ error?: string }> {
-  try {
-    await updateUserProfile(userId, data)
+    await updateProfileData(userId, { name, phone, image })
     revalidatePath("/profile")
-    return {}
-  } catch (e) {
+
+    return { success: true, message: "Profile updated" }
+  } catch (error) {
     return {
-      error: e instanceof Error ? e.message : "Profile update failed",
+      success: false,
+      message: error instanceof Error ? error.message : "Something went wrong",
     }
   }
 }

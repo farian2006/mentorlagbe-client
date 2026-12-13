@@ -1,6 +1,9 @@
 <div align="center">
 
-# 🎓 MentorLagbe
+<h1>
+  <img src="./public/assests/mentorLagbe.png" alt="MentorLagbe logo" width="60" align="absmiddle" />
+  MentorLagbe
+</h1>
 
 **Find Your Perfect Mentor Today**
 
@@ -18,6 +21,12 @@ Basically here we are replacing scattered messages and manual follow-ups with on
 ## 🌐 Live URL
 
 👉 **https://your-live-url.vercel.app**
+
+
+## 🔗 Repositories
+
+- **Frontend:** [MentorLagbe Client](https://github.com/farian2006/mentorlagbe-client.git)
+- **Backend:** [MentorLagbe Server](https://github.com/farian2006/mentorlagbe-server.git)
 
 
 ## ✨ Key Features

@@ -213,7 +213,7 @@ export const getApplicationCount = async (
 export const getFeaturedTutions = async () => {
   try {
     const res = await fetch(`${BASE_URL}/featured-tutions`, {
-      cache: "no-store",
+      next: { revalidate: 60 },
     })
 
     if (!res.ok) throw new Error(`Request failed: ${res.status}`)
